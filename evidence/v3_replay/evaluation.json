@@ -1,0 +1,366 @@
+{
+ "run": "ssi-stream-c7ce23412cf54938860e9c08095461eb",
+ "source": "ssi",
+ "first_received_at": "2026-11-09T13:34:05.735217+07:00",
+ "last_received_at": "2026-11-09T15:05:02.070425+07:00",
+ "checkpoints": [
+  {
+   "as_of": "2026-11-09T13:39:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": 0.9294458045849101,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T13:44:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.6817979697054902,
+     "top5_overlap_vs_previous": 0.4,
+     "spearman_momentum_weights": 0.9519466073414905,
+     "spearman_foreign_volume": 0.999888759107504
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T13:49:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8718977421247446,
+     "top5_overlap_vs_previous": 0.8,
+     "spearman_momentum_weights": 0.9691640304462967,
+     "spearman_foreign_volume": 0.9999999999999998
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T13:54:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8288800027348795,
+     "top5_overlap_vs_previous": 1.0,
+     "spearman_momentum_weights": 0.9603784144066144,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T13:59:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8327398381194758,
+     "top5_overlap_vs_previous": 0.8,
+     "spearman_momentum_weights": 0.9304551075739098,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:04:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8659025364703518,
+     "top5_overlap_vs_previous": 0.8,
+     "spearman_momentum_weights": 0.9515752034916325,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:09:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8759042903441946,
+     "top5_overlap_vs_previous": 1.0,
+     "spearman_momentum_weights": 0.9300100202227622,
+     "spearman_foreign_volume": 0.9981083849483343
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:14:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.859623781657053,
+     "top5_overlap_vs_previous": 0.8,
+     "spearman_momentum_weights": 0.9325167037861913,
+     "spearman_foreign_volume": 0.9999999999999998
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:19:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.7579064587973272,
+     "top5_overlap_vs_previous": 0.8,
+     "spearman_momentum_weights": 0.9307658981323426,
+     "spearman_foreign_volume": 0.99576934109614
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:24:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.7096738679181187,
+     "top5_overlap_vs_previous": 0.6,
+     "spearman_momentum_weights": 0.9317903696273524,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:29:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 30,
+     "ranked": 30,
+     "reasons": {},
+     "spearman_vs_previous": 0.8240596483418653,
+     "top5_overlap_vs_previous": 1.0,
+     "spearman_momentum_weights": 0.9434802191746992,
+     "spearman_foreign_volume": 1.0
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:34:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:39:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:44:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:49:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "STALE_FIELDS": 30,
+      "SESSION_NOT_LO": 30,
+      "EXCESS_RECORDED_LAG": 22
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:54:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "STALE_FIELDS": 30,
+      "SESSION_NOT_LO": 30,
+      "EXCESS_RECORDED_LAG": 22
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T14:59:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30,
+      "NO_BASELINE": 26
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T15:04:05.735217+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-09T15:05:02.070425+07:00",
+   "groups": {
+    "VN30": {
+     "members": 30,
+     "data_usable": 0,
+     "ranked": 0,
+     "reasons": {
+      "CONNECTION_NOT_ACTIVE": 30,
+      "MISSING_FIELDS": 30,
+      "SESSION_NOT_LO": 30
+     },
+     "spearman_vs_previous": null,
+     "top5_overlap_vs_previous": null,
+     "spearman_momentum_weights": null,
+     "spearman_foreign_volume": null
+    }
+   }
+  }
+ ],
+ "update_intervals": {
+  "quote": {
+   "gaps": 46633,
+   "p50": 1.0,
+   "p90": 4.0,
+   "p95": 6.0,
+   "p99": 12.0,
+   "share_within": {
+    "30": 0.9996783393734051,
+    "60": 1.0,
+    "120": 1.0,
+    "300": 1.0,
+    "600": 1.0
+   }
+  },
+  "trade": {
+   "gaps": 25220,
+   "p50": 1.9835,
+   "p90": 9.702800000000018,
+   "p95": 13.579249999999996,
+   "p99": 26.583840000000084,
+   "share_within": {
+    "30": 0.9926249008723236,
+    "60": 0.9992862807295797,
+    "120": 1.0,
+    "300": 1.0,
+    "600": 1.0
+   }
+  },
+  "foreign": {
+   "gaps": 1550,
+   "p50": 60.0,
+   "p90": 60.0,
+   "p95": 60.0,
+   "p99": 60.0,
+   "share_within": {
+    "30": 0.0,
+    "60": 1.0,
+    "120": 1.0,
+    "300": 1.0,
+    "600": 1.0
+   }
+  }
+ },
+ "exploratory_ranking": false
+}

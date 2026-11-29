@@ -18,7 +18,8 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="VN30 Screener — SSI FastConnect")
     parser.add_argument("command", choices=["check", "demo", "readiness", "connection-plan", "demo-pipeline", "collect", "replay",
-                                            "smoke-v3", "history-v3", "session-v3", "stream-window", "evaluate-v3", "validate-daily"])
+                                            "smoke-v3", "history-v3", "session-v3", "stream-window", "evaluate-v3", "validate-daily",
+                                            "export-v3", "rebuild-v3", "score-v3", "liquidity-report"])
     parser.add_argument("--transport", choices=["rest", "ws"], default=None)
     parser.add_argument("--seconds", type=int, default=300)
     parser.add_argument("--trial", action="store_true", help="stream-window: thu ngay trong --seconds giây, không chờ khung giờ")
@@ -32,9 +33,65 @@ def main():
     parser.add_argument("--input-json", type=Path, help="Ảnh chụp dữ liệu input_daily.json để tái lập")
     parser.add_argument("--calendar", type=Path, help="JSON gồm source và sessions (ngày ISO), lịch đã đối chiếu của sở giao dịch")
     parser.add_argument("--foreign", choices=["value", "volume"], default="value")
-    parser.add_argument("--output", type=Path, help="Thư mục bằng chứng cho validate-daily")
+    parser.add_argument("--output", type=Path, help="Thư mục bằng chứng cho validate-daily; tệp lưu trữ cho export-v3; CSV cho score-v3")
+    parser.add_argument("--archive", type=Path, help="Tệp lưu trữ nhật ký V3 (.jsonl.gz) cho rebuild-v3")
+    parser.add_argument("--compare-db", type=Path, help="rebuild-v3: kho gốc để so từng sự kiện với kho dựng lại")
     args = parser.parse_args()
     try:
+        if args.command == "liquidity-report":
+            from src.analytics.liquidity import size_check, turnover_table
+            from src.data.daily_store import read_daily
+            from src.ssi_api.v3_ops import DAILY_DB
+            report = size_check(turnover_table(read_daily(args.daily_db or DAILY_DB)))
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(json.dumps({k: v for k, v in report.items() if k != "per_day"}, ensure_ascii=False, indent=2))
+            return 0
+        if args.command in {"export-v3", "rebuild-v3", "score-v3"}:
+            from src.ssi_api import v3_rebuild
+            if args.command == "export-v3":
+                if not (args.db and args.output):
+                    raise ValueError("export-v3 cần --db và --output (--run mặc định là lần thu SSI mới nhất).")
+                run = args.run
+                if not run:
+                    from src.data.ssi_journal import SSIJournal
+                    with SSIJournal(args.db) as journal:
+                        found = [r["run"] for r in journal.runs() if r["source"] == "ssi"]
+                    if not found:
+                        raise ValueError("Kho chưa có lần thu thập SSI.")
+                    run = found[0]
+                result = v3_rebuild.export_archive(args.db, run, args.output)
+            elif args.command == "rebuild-v3":
+                if not (args.archive and args.db):
+                    raise ValueError("rebuild-v3 cần --archive và --db (tệp kho mới).")
+                result = v3_rebuild.rebuild(args.archive, args.db)
+                if args.compare_db:
+                    result["compare"] = v3_rebuild.compare(args.compare_db, args.db, result["run"])
+            else:
+                if not (args.db and args.as_of):
+                    raise ValueError("score-v3 cần --db (kho đã dựng lại) và --as-of (ví dụ 2026-11-09T14:15:00+07:00).")
+                from src.data.ssi_journal import SSIJournal
+                with SSIJournal(args.db) as journal:
+                    found = [r["run"] for r in journal.runs() if r["source"] == "ssi"]
+                run = args.run or (found[0] if found else None)
+                if run is None:
+                    raise ValueError("Kho chưa có lần thu thập SSI.")
+                report, ranked, reasons = v3_rebuild.score_at(args.db, run, args.as_of)
+                columns = ["rank", "symbol", "total_score", "score_momentum", "score_liquidity", "score_foreign", "score_imbalance"]
+                table = ranked[columns].sort_values(["rank", "symbol"], na_position="last") if not ranked.empty else ranked
+                if args.output:
+                    args.output.parent.mkdir(parents=True, exist_ok=True)
+                    ranked.to_csv(args.output, index=False, encoding="utf-8-sig")
+                print(f"Lần thu {run} · mốc {report['as_of']} · {int(ranked['rank'].notna().sum()) if not ranked.empty else 0}/"
+                      f"{len(report['rows'])} mã được xếp hạng")
+                print(table.round(1).to_string(index=False) if not table.empty else "Không có dữ liệu tại mốc này.")
+                skipped = {s: r for s, r in reasons.items() if r}
+                if skipped:
+                    print("Chưa xếp hạng:", json.dumps(skipped, ensure_ascii=False))
+                return 0
+            print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+            return 0
         if args.command == "validate-daily":
             import hashlib
             import pandas as pd

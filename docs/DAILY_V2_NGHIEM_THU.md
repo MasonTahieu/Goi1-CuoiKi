@@ -13,7 +13,7 @@ Phạm vi: bộ lọc/xếp hạng VN30 cuối ngày ba yếu tố, hỗ trợ �
 - [x] Bỏ kết luận theo ngưỡng t và ước lượng số phiên cần để phát hiện IC.
 - [x] Công bố số cặp, số mã đủ lợi suất, mã thiếu và lý do bỏ; IC từng yếu tố dùng cùng tập mã với điểm tổng hợp.
 - [x] Lưu dữ liệu đầu vào, dấu thời gian thu thập, cấu hình, thành viên theo ngày, mã SHA-256 và phiên bản thư viện/mã.
-- [x] Cập nhật đặc tả phương pháp, README, HANDOFF; đánh dấu báo cáo daily-v1 là tài liệu lưu trữ.
+- [x] Cập nhật đặc tả phương pháp, README; đánh dấu báo cáo daily-v1 là tài liệu lưu trữ.
 - [x] Chuẩn bị workflow xuất bằng chứng mới cho cả hai chế độ khi chạy lần sau.
 
 ## Kiểm tra đã thực hiện
@@ -44,4 +44,4 @@ Phạm vi: bộ lọc/xếp hạng VN30 cuối ngày ba yếu tố, hỗ trợ �
 
 Lịch mặc định chưa là lịch ngày nghỉ đầy đủ của sở giao dịch: khoảng trống chưa xác nhận bị bỏ, không đoán. Thành viên lịch sử và các bản sửa dữ liệu trước thời điểm thu thập chưa được tái dựng. Đây là giới hạn công bố của phân tích hồi cứu, không phải bằng chứng đầu tư theo thông tin có sẵn trong quá khứ.
 
-Daily-v2 và giao diện đã commit/push, được xác nhận chạy công khai ở bản `44b11a2` (16/11/2026). Phần sửa hiệu năng Kiểm chứng và cấu hình biểu đồ sau đó được theo dõi trong HANDOFF. Bộ báo cáo/video nộp chưa được dựng lại trong lượt này.
+Daily-v2 và giao diện đã commit/push, được xác nhận chạy công khai ở bản `44b11a2` (16/11/2026). Phần sửa hiệu năng Kiểm chứng và cấu hình biểu đồ sau đó được ghi trong lịch sử Git. Bộ báo cáo/video nộp chưa được dựng lại trong lượt này.

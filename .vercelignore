@@ -7,7 +7,6 @@ docs/
 evidence/
 report/
 offline_wheels/
-.impeccable/
 .github/
 src/app/
 app.py

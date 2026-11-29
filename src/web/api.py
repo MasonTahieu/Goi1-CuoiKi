@@ -23,6 +23,7 @@ from src.data.synthetic import demo_events, demo_groups
 from src.providers import load_provider_settings
 from src.ranking.engine import FACTOR_NAMES, rank_groups
 from src.ranking import daily as daily_rank
+from src.analytics import liquidity
 from src.ssi_api.v3_ohlc import CHART_RANGES, DEFAULT_RANGE, chart_candles, chart_client, chart_start
 
 from src.data.daily_store import default_daily_path
@@ -294,6 +295,14 @@ def _compare_point(source, run, current_id, as_of, compare, moments=None):
     target = as_of if compare == "prev" else (current_at - timedelta(seconds=int(compare))).isoformat()
     op = "<" if compare == "prev" else "<="
     with SSIJournal(_journal_path(source)) as journal:
+        if compare == "prev" and current_id:
+            points = journal.timeline(run)
+            if points and points[0]["sampled"]:
+                # Long run shown one position per minute: "previous" is the previous position offered,
+                # not the tick a few milliseconds earlier.
+                earlier = [p["event_id"] for p in points if p["channel"] == "ssiDecoded" and p["event_id"] < int(current_id)
+                           and timestamp(p["received_at"]) < current_at]
+                return str(earlier[-1]) if earlier else None
         found = journal.db.execute(
             f"SELECT id FROM events WHERE run=? AND channel='ssiDecoded' AND id<=? AND received_at{op}? ORDER BY id DESC LIMIT 1",
             (run, current_id, timestamp(target).isoformat())).fetchone()
@@ -334,6 +343,8 @@ def _daily_snapshot(point, weights, foreign, compare):
     day = as_of[:10]
     session = frame[frame["tradingDate"] == day]
     weight_map = {**dict.fromkeys(FACTOR_NAMES, 0.0), **daily_rank.WEIGHTS[weights]}
+    # Context only, outside the score: matched value against the stock's own previous 10 sessions.
+    relative = liquidity.relative_liquidity(liquidity.turnover_table(frame), day)
     groups = {}
     for group in GROUPS:
         part = session[session["index_group"] == group]
@@ -354,6 +365,8 @@ def _daily_snapshot(point, weights, foreign, compare):
                 "contributions": {f: (scores[f] * weight_map[f] if scores[f] is not None else None) for f in FACTOR_NAMES},
                 "raw": {"momentum": daily_rank.daily_momentum(rec),
                         "turnover": turnover if turnover is not None and turnover >= 0 else None, "spread_bps": None,
+                        "turnover_relative": relative.get(rec["symbol"], (None, None))[0],
+                        "turnover_avg": relative.get(rec["symbol"], (None, None))[1],
                         "depth_vnd": None, "foreign_ratio": _num(rec.get("foreign_ratio")), "imbalance": None,
                         "foreign_buy": _num(rec.get("foreign_buy")), "foreign_sell": _num(rec.get("foreign_sell")),
                         "foreign_gross": _num(rec.get("foreign_gross")), "foreign_net": _num(rec.get("foreign_net")),

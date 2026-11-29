@@ -9,6 +9,9 @@ _COLLECTION_EVENT = """(channel IN ('ssiDecoded','ssiMerged') OR
     (channel IN ('universe','connection') AND payload LIKE '%"connection_epoch"%'))"""
 
 
+LIFECYCLE = {"connecting", "connected", "disconnected", "auth_failed", "adapter_error", "stopped", "decode_error"}
+
+
 class JournalError(ValueError):
     pass
 
@@ -88,8 +91,21 @@ class SSIJournal:
         records = self.db.execute(
             "SELECT id,received_at,channel,payload FROM events "
             "WHERE run=? AND channel IN ('connection','ssiDecoded','universe') ORDER BY id DESC LIMIT ?",
-            (run, limit),
+            (run, limit + 1),
         ).fetchall()
+        sampled = len(records) > limit
+        if sampled:
+            # A long recorded session (hours of ticks): the most recent rows would only cover its
+            # last minutes. Offer the whole run instead: every lifecycle and universe event plus the
+            # last data event of each minute, capped at ``limit`` positions (latest kept).
+            records = self.db.execute(
+                "SELECT id,received_at,channel,payload FROM events WHERE id IN ("
+                " SELECT MAX(id) FROM events WHERE run=? AND channel='ssiDecoded' GROUP BY substr(received_at,1,16))"
+                " UNION ALL SELECT id,received_at,channel,payload FROM events"
+                " WHERE run=? AND channel IN ('connection','universe') ORDER BY id DESC",
+                (run, run),
+            ).fetchall()
+            records = [r for r in records if r[2] != "connection" or json.loads(r[3]).get("state") in LIFECYCLE][:limit]
         points = []
         for ident, received_at, channel, payload in reversed(records):
             state = None
@@ -98,7 +114,7 @@ class SSIJournal:
                     state = json.loads(payload).get("state")
                 except (ValueError, TypeError, AttributeError):
                     raise JournalError("Bản ghi kết nối trong journal không hợp lệ.") from None
-            points.append(dict(event_id=ident, received_at=received_at, channel=channel, state=state))
+            points.append(dict(event_id=ident, received_at=received_at, channel=channel, state=state, sampled=sampled))
         return points
 
     def events(self,run,through_event_id=None,batch_size=256):

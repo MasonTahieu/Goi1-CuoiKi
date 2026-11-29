@@ -29,6 +29,9 @@ SUMMARY_AT = time(15, 5)
 STREAM_WINDOWS = (("sang", time(8, 55), time(11, 35)), ("chieu", time(12, 55), time(15, 5)))
 STREAM_DB = PROJECT_ROOT / "runtime" / "ssi-stream.sqlite"
 STREAM_EVIDENCE = PROJECT_ROOT / "evidence" / "v3_sessions" / "stream"
+# Afternoon reconciliation: up to 8 tries, 5 minutes apart (about 15:05–15:40), until REST has the day.
+RECONCILE_ATTEMPTS = 8
+RECONCILE_RETRY_SECONDS = 300
 
 
 def time_format(value):
@@ -284,8 +287,16 @@ def stream_window(settings, login, *, trial_seconds=None, clock=None, sleep=None
         collected = collect(settings, client, seconds=seconds, database=database, ws_factory=ws_factory)
         if label == "chieu":
             try:
-                reconciliation = reconcile(last_stream_totals(database, collected["run"]),
-                                           fetch_summaries(client, current.date()))["summary"]
+                totals = last_stream_totals(database, collected["run"])
+                # securitiesSummary has no rows for today until SSI publishes the day (seen after 15:05),
+                # so an immediate check compares nothing. Retry every RECONCILE_RETRY_SECONDS.
+                for attempt in range(RECONCILE_ATTEMPTS):
+                    result = reconcile(totals, fetch_summaries(client, current.date()))
+                    reconciliation = {**result["summary"], "attempts": attempt + 1, "checked_at": now()}
+                    if result["rows"]:
+                        break
+                    if attempt + 1 < RECONCILE_ATTEMPTS:
+                        sleep(RECONCILE_RETRY_SECONDS)
             except Exception as error:  # the capture matters more than this comparison
                 reconciliation = {"error": type(error).__name__}
     finally:
