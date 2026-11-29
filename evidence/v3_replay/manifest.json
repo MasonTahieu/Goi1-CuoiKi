@@ -1,0 +1,84 @@
+{
+  "schema": "ssi-v3-replay-evidence-1",
+  "run": "ssi-stream-c7ce23412cf54938860e9c08095461eb",
+  "trading_date": "2026-11-09",
+  "window": "chiều, 13:34:05–15:05:02 (UTC+7)",
+  "archive": {
+    "file": "stream-2026-11-09-chieu.jsonl.gz",
+    "sha256": "2e0b6afe912590d3423c948b5d8af6e3755bc1055e71fafb830db614864055c5",
+    "bytes": 3216240,
+    "format": "ssi-v3-raw-archive-1",
+    "records": {
+      "ssiRaw": 144055,
+      "universe": 7,
+      "connection": 21
+    }
+  },
+  "original_journal": {
+    "file": "runtime/ssi-close-20261109.sqlite (chỉ có trên máy thu, không đưa lên kho mã)",
+    "bytes": 1214046208,
+    "events": 432293
+  },
+  "rebuild_counts": {
+    "frames": 144055,
+    "decoded": 144105,
+    "merged": 136472,
+    "rejected": 7633,
+    "decode_errors": 0
+  },
+  "rebuild_check": {
+    "run": "ssi-stream-c7ce23412cf54938860e9c08095461eb",
+    "identical": true,
+    "channels": {
+      "connection": {
+        "original": 7654,
+        "rebuilt": 7654,
+        "only_original": 0,
+        "only_rebuilt": 0
+      },
+      "ssiDecoded": {
+        "original": 144105,
+        "rebuilt": 144105,
+        "only_original": 0,
+        "only_rebuilt": 0
+      },
+      "ssiMerged": {
+        "original": 136472,
+        "rebuilt": 136472,
+        "only_original": 0,
+        "only_rebuilt": 0
+      },
+      "ssiRaw": {
+        "original": 144055,
+        "rebuilt": 144055,
+        "only_original": 0,
+        "only_rebuilt": 0
+      },
+      "universe": {
+        "original": 7,
+        "rebuilt": 7,
+        "only_original": 0,
+        "only_rebuilt": 0
+      }
+    }
+  },
+  "scoring": {
+    "method": "intraday-v1 (4 yếu tố, trọng số 25/25/25/25)",
+    "semantics_verified_basis": "docs/V3_KET_NOI.md mục 4; đối chiếu đóng cửa evidence/v3_smoke/20261109-dong-cua/KET_QUA.md",
+    "moments": [
+      "13:45:00",
+      "14:00:00",
+      "14:15:00",
+      "14:29:00",
+      "14:40:00"
+    ],
+    "files": [
+      "xep_hang_134500.csv",
+      "xep_hang_140000.csv",
+      "xep_hang_141500.csv",
+      "xep_hang_142900.csv",
+      "xep_hang_144000.csv"
+    ]
+  },
+  "stability": "evaluation.json (mốc cách 5 phút)"
+}

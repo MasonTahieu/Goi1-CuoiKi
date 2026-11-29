@@ -1,4 +1,4 @@
-# Capture the VN30 stream in the morning and afternoon, then commit a summary (never the raw ticks).
+# Capture the VN30 stream in the morning and afternoon, commit a summary and keep a compact replay archive as an artifact.
 # Use Run workflow to queue a morning or afternoon capture. The job waits for its window.
 # Editing this file runs a short trial, which also proves the stream connects from GitHub's servers.
 name: SSI stream capture
@@ -54,6 +54,26 @@ jobs:
           else
             python -X utf8 -m src.cli stream-window --otp-mode none
           fi
+
+      # Compact archive (raw frames + connection events, a few MB per half session) so the run can be
+      # rebuilt event for event with `src.cli rebuild-v3` and scored again. Kept as a workflow
+      # artifact, not committed: intraday ticks are not republished in the public repository.
+      - name: Archive the run for replay
+        if: always()
+        run: |
+          if [ -f runtime/ssi-stream.sqlite ]; then
+            python -X utf8 -m src.cli export-v3 --db runtime/ssi-stream.sqlite \
+              --output "runtime/archive/stream-$(date +%F-%H%M).jsonl.gz" || echo "No run to archive."
+          fi
+
+      - name: Upload the archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stream-archive-${{ github.run_id }}
+          path: runtime/archive/*.jsonl.gz
+          if-no-files-found: ignore
+          retention-days: 90
 
       # A bot author on purpose: Vercel Hobby skips it, so a summary does not redeploy the site.
       - name: Commit the summary

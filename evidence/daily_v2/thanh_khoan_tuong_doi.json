@@ -1,0 +1,149 @@
+{
+  "window": 10,
+  "days": 29,
+  "days_with_relative": 19,
+  "mean_absolute_vs_previous_day": 0.8779278563483235,
+  "mean_absolute_vs_relative": 0.3136467419940284,
+  "per_day": [
+    {
+      "date": "2026-10-20",
+      "absolute_vs_previous_day": 0.9065628476084538,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-21",
+      "absolute_vs_previous_day": 0.8553948832035595,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-22",
+      "absolute_vs_previous_day": 0.9047830923248054,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-23",
+      "absolute_vs_previous_day": 0.8011123470522803,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-26",
+      "absolute_vs_previous_day": 0.8344827586206897,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-27",
+      "absolute_vs_previous_day": 0.8731924360400445,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-28",
+      "absolute_vs_previous_day": 0.9123470522803115,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-29",
+      "absolute_vs_previous_day": 0.7859844271412681,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-10-30",
+      "absolute_vs_previous_day": 0.8313681868743048,
+      "absolute_vs_relative": null
+    },
+    {
+      "date": "2026-11-02",
+      "absolute_vs_previous_day": 0.907007786429366,
+      "absolute_vs_relative": 0.3041156840934371
+    },
+    {
+      "date": "2026-11-03",
+      "absolute_vs_previous_day": 0.9292547274749722,
+      "absolute_vs_relative": 0.6907675194660734
+    },
+    {
+      "date": "2026-11-04",
+      "absolute_vs_previous_day": 0.8989988876529477,
+      "absolute_vs_relative": 0.48031145717463847
+    },
+    {
+      "date": "2026-11-05",
+      "absolute_vs_previous_day": 0.885650723025584,
+      "absolute_vs_relative": 0.30189098998887653
+    },
+    {
+      "date": "2026-11-06",
+      "absolute_vs_previous_day": 0.9381535038932147,
+      "absolute_vs_relative": 0.2716351501668521
+    },
+    {
+      "date": "2026-11-09",
+      "absolute_vs_previous_day": 0.8834260289210233,
+      "absolute_vs_relative": 0.08298109010011123
+    },
+    {
+      "date": "2026-11-10",
+      "absolute_vs_previous_day": 0.9190211345939931,
+      "absolute_vs_relative": 0.1768631813125695
+    },
+    {
+      "date": "2026-11-11",
+      "absolute_vs_previous_day": 0.9426028921023359,
+      "absolute_vs_relative": 0.09899888765294772
+    },
+    {
+      "date": "2026-11-12",
+      "absolute_vs_previous_day": 0.8242491657397107,
+      "absolute_vs_relative": 0.44916573971078977
+    },
+    {
+      "date": "2026-11-13",
+      "absolute_vs_previous_day": 0.8945494994438264,
+      "absolute_vs_relative": 0.29699666295884314
+    },
+    {
+      "date": "2026-11-16",
+      "absolute_vs_previous_day": 0.8291434927697442,
+      "absolute_vs_relative": 0.2703003337041157
+    },
+    {
+      "date": "2026-11-17",
+      "absolute_vs_previous_day": 0.7659621802002224,
+      "absolute_vs_relative": 0.12124582869855395
+    },
+    {
+      "date": "2026-11-18",
+      "absolute_vs_previous_day": 0.8473859844271412,
+      "absolute_vs_relative": 0.08298109010011123
+    },
+    {
+      "date": "2026-11-19",
+      "absolute_vs_previous_day": 0.9635150166852057,
+      "absolute_vs_relative": 0.4082313681868743
+    },
+    {
+      "date": "2026-11-20",
+      "absolute_vs_previous_day": 0.8803114571746384,
+      "absolute_vs_relative": 0.5759733036707452
+    },
+    {
+      "date": "2026-11-23",
+      "absolute_vs_previous_day": 0.8918798665183537,
+      "absolute_vs_relative": 0.49410456062291436
+    },
+    {
+      "date": "2026-11-25",
+      "absolute_vs_previous_day": 0.8794215795328141,
+      "absolute_vs_relative": 0.3521690767519466
+    },
+    {
+      "date": "2026-11-26",
+      "absolute_vs_previous_day": 0.922135706340378,
+      "absolute_vs_relative": 0.15506117908787542
+    },
+    {
+      "date": "2026-11-27",
+      "absolute_vs_previous_day": 0.8740823136818686,
+      "absolute_vs_relative": 0.3454949944382647
+    }
+  ]
+}

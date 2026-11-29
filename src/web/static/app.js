@@ -332,8 +332,8 @@
       g.rows.forEach((r) => (counts[r.status.label] = (counts[r.status.label] || 0) + 1));
       const [label, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
       const shared = commonDetails();
-      msg = `${state.group} chưa được xếp hạng: ${label.toLowerCase()} (${n}/${g.members} mã)`
-        + (shared.length ? ` · ${shared.join("; ").toLowerCase()}` : "") + ". Cần tối thiểu 10 mã hợp lệ.";
+      msg = `${state.group} chưa được xếp hạng: ${lowerFirst(label)} (${n}/${g.members} mã)`
+        + (shared.length ? ` · ${shared.map(lowerFirst).join("; ")}` : "") + ". Cần tối thiểu 10 mã hợp lệ.";
     } else if (!msg && !d.verified) {
       msg = "Điểm đang khóa: chưa xác minh đơn vị và ngữ nghĩa của dữ liệu SSI thật."; sev = "bad";
     }
@@ -462,7 +462,7 @@
     $("legend-note").textContent = (isDaily() ? "Chế độ cuối ngày: 3 yếu tố từ dữ liệu ngày SSI, không có sổ lệnh nên không có cung–cầu, thanh khoản chỉ theo giá trị khớp; không so trực tiếp với bảng trong phiên · " : "")
       + "Thanh điểm tổng chia theo phần đóng góp có trọng số · thanh yếu tố là điểm phân vị 0–100 trong nhóm"
       + (cmp ? (cmp.as_of ? ` · Mũi tên cạnh hạng: thay đổi so với ${compareAt()}` : ` · Không có mốc để so sánh (${cmp.label})`) : "")
-      + (common.length ? ` · Áp dụng cho cả nhóm: ${common.join("; ").toLowerCase()}` : "");
+      + (common.length ? ` · Áp dụng cho cả nhóm: ${common.map(lowerFirst).join("; ")}` : "");
     renderDetail(); renderChart();
   }
 
@@ -472,8 +472,17 @@
     writeHash(); renderDetail(); renderStockView(); renderChart(); drawHeatmap();
   }
 
+  // Lower-case only the first letter so codes such as LO, ATC or REST keep their case.
+  function lowerFirst(text) { return text ? text.charAt(0).toLowerCase() + text.slice(1) : text; }
+
   function rawLine(f, raw) {
-    if (isDaily() && f === "liquidity") return raw.turnover == null ? "" : `Giá trị khớp cả phiên ${money(raw.turnover)}`;
+    if (isDaily() && f === "liquidity") {
+      if (raw.turnover == null) return "";
+      // Relative liquidity is context, not part of the score: today vs the stock's own previous 10 sessions.
+      const rel = raw.turnover_relative == null ? " · chưa đủ 10 phiên để so với chính mã"
+        : ` · gấp <span class="${raw.turnover_relative >= 1 ? "up" : "down"}">${fmt(raw.turnover_relative, 2)}×</span> trung bình 10 phiên trước (${money(raw.turnover_avg)})`;
+      return `Giá trị khớp cả phiên ${money(raw.turnover)}${rel}`;
+    }
     const need = { momentum: ["closePrice", "openPrice", "momentum"], liquidity: ["turnover", "spread_bps", "depth_vnd"], foreign: ["foreign_ratio"], imbalance: ["imbalance"] }[f];
     if (need.some((k) => raw[k] == null)) return "";
     if (isDaily() && f === "momentum") return `Đóng cửa ${fmt(raw.closePrice, 0)} so với mở cửa ${fmt(raw.openPrice, 0)}: <span class="${raw.momentum > 0 ? "up" : raw.momentum < 0 ? "down" : "ref"}">${signed(raw.momentum, 2)} %</span>`;
@@ -973,7 +982,7 @@
     const gaps = d.gaps.map((x) => `${clock(x.start)}–${clock(x.end)} (${x.kind === "disconnected" ? "mất kết nối" : x.kind})`).join(", ");
     const common = commonWarnings();
     $("quality-note").textContent = `Tuổi (giây) tính từ thời gian nguồn của trường lâu nhất trong mỗi cụm; ngưỡng ${fmt(limit, 0)} giây cho giá và sổ lệnh, ${fmt(foreignLimit, 0)} giây cho khối ngoại.`
-      + (common.length ? ` Áp dụng cho cả nhóm: ${common.join("; ").toLowerCase()}.` : "") + (gaps ? ` Khoảng gián đoạn: ${gaps}.` : "");
+      + (common.length ? ` Áp dụng cho cả nhóm: ${common.map(lowerFirst).join("; ")}.` : "") + (gaps ? ` Khoảng gián đoạn: ${gaps}.` : "");
   }
 
   function renderMethod() {

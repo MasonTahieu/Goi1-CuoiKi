@@ -124,8 +124,11 @@ def test_deployment_files_keep_secrets_and_heavy_stacks_out():
 
 
 def test_stream_workflow_commits_summaries_only():
+    """Only summaries are committed; the replay archive leaves as a time-limited artifact."""
     workflow = (PROJECT_ROOT / ".github" / "workflows" / "ssi-stream.yml").read_text(encoding="utf-8")
-    assert "git add evidence/v3_sessions/stream/" in workflow and "upload-artifact" not in workflow
+    assert "git add evidence/v3_sessions/stream/" in workflow
+    assert workflow.count("git add") == 1 and "runtime/archive" not in workflow.split("git add", 1)[1].splitlines()[0]
+    assert "upload-artifact" in workflow and "retention-days: 90" in workflow and "export-v3" in workflow
     assert "stream-window" in workflow and "secrets.SSI_API_KEY" in workflow and "cancel-in-progress: false" in workflow
 
 

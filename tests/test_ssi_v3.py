@@ -674,6 +674,21 @@ def test_stream_window_waits_for_the_start_and_keeps_no_prices(tmp_path, monkeyp
     assert saved["counters"] == {"received": 0} and saved["acks"]["ok"] == 1 and "analysis_error" in saved
 
 
+def test_afternoon_reconciliation_retries_until_rest_has_the_day(tmp_path, monkeypatch):
+    """securitiesSummary is empty right after 15:05; the check waits instead of comparing nothing."""
+    replies = [[], [], [{"symbol": "FPT", "index_group": "VN30", "totalTradingVolume": 10.0}]]
+    monkeypatch.setattr("src.ssi_api.v3_ops.collect", lambda *a, **k: {"run": "r1", "stop_reason": "duration_limit",
+                                                                       "counters": {"received": 1}, "acks": {}})
+    monkeypatch.setattr("src.ssi_api.v3_ops.last_stream_totals", lambda path, run: {"FPT": {"totalTradingVolume": 10.0}})
+    monkeypatch.setattr("src.ssi_api.v3_ops.fetch_summaries", lambda client, day: replies.pop(0))
+    monkeypatch.setattr("src.ssi_api.v3_ops.stream_stats", lambda path, run: {})
+    monkeypatch.setattr("src.ssi_api.v3_ops.evaluate_run", lambda *a, **k: 1 / 0)
+    result, moments, _ = run_window(tmp_path, "2026-11-10T13:00:00+07:00")
+    saved = json.loads((tmp_path / "out" / "stream-2026-11-10-chieu.json").read_text(encoding="utf-8"))
+    assert saved["reconciliation"]["attempts"] == 3 and saved["reconciliation"]["totalTradingVolume"]["median_ratio"] == 1.0
+    assert moments["now"] >= datetime.fromisoformat("2026-11-10T13:10:00+07:00")  # two 5-minute waits
+
+
 def test_stream_stats_reads_flags_of_the_board_and_connection_changes(tmp_path):
     db = tmp_path / "s.sqlite"
     store = EventStore(db)
