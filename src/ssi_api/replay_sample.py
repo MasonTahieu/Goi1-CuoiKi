@@ -118,7 +118,7 @@ def main():
         "- [Snapshot CSV](export/snapshot.csv) · [Chất lượng từng trường](export/field_quality.csv) · [Gap](export/gaps.csv)",
         "- [Báo cáo dữ liệu cũ](stale-export/quality.json)",
         "- [Toàn bộ mốc kiểm tra](checkpoints.json)",
-        "- [Hướng dẫn task 3](../../docs/TASK_3_LUU_TRU_REPLAY_CHAT_LUONG.md)", "",
+        "- [Ma trận kiểm thử toàn tuyến](../../docs/TASK_6_KIEM_THU_TOAN_TUYEN.md)", "",
         "Mỗi thư mục xuất có manifest SHA-256 để đối chiếu nội dung; đây không phải chữ ký xác nhận của SSI.",
         "Kho SQLite và các tệp mẫu được tạo lại bằng `python -X utf8 -m src.ssi_api.replay_sample`.",
         "Mỗi lần chạy thêm run riêng; không ghi đè hoặc trộn dữ liệu thật.", "",

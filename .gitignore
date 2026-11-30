@@ -14,7 +14,6 @@ runtime/
 !webdata/ssi_daily.sqlite
 *.db
 *.log
-.streamlit/secrets.toml
 dist/
 build/
 *.egg-info/

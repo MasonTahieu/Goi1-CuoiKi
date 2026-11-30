@@ -8,8 +8,6 @@ evidence/
 report/
 offline_wheels/
 .github/
-src/app/
-app.py
 *.ps1
 *.cmd
 config/

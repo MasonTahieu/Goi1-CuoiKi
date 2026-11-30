@@ -5,9 +5,8 @@ import socket
 
 import pandas as pd
 import pytest
-from streamlit.testing.v1 import AppTest
 
-from src.config import ConfigurationError, PROJECT_ROOT, load_settings
+from src.config import ConfigurationError, load_settings
 from src.data.demo import DEMO_LABEL, DemoDataError, latest_snapshot, load_demo
 
 
@@ -82,26 +81,13 @@ def test_invalid_mode_is_rejected_even_with_credentials(monkeypatch):
         load_settings()
 
 
-def test_ui_starts_and_empty_filter_is_explained():
-    app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
-    assert not app.exception
-    assert "DỮ LIỆU GIẢ LẬP" in app.warning[0].value
-    assert len(app.dataframe[0].value) == 12
-    app.multiselect[0].set_value(["DEMO02"]).run()
-    assert not app.exception
-    assert app.dataframe[0].value["Mã"].tolist() == ["DEMO02"]
-    app.multiselect[0].set_value([]).run()
-    assert not app.exception
-    assert len(app.dataframe) == 1  # quality tab remains visible
-    assert any("Chưa chọn mã" in message.value for message in app.info)
 
 
-def test_ui_does_not_fall_back_to_demo_for_live_mode(monkeypatch, tmp_path):
+def test_dashboard_does_not_fall_back_to_demo_for_live_mode(monkeypatch, tmp_path):
+    from src.web import api
     monkeypatch.setenv("APP_MODE", "live")
-    monkeypatch.setenv("NEO_DATABASE", str(tmp_path / "missing.sqlite"))
+    monkeypatch.setenv("DATA_PROVIDER", "ssi")
     monkeypatch.setenv("SSI_DATABASE", str(tmp_path / "missing.sqlite"))
-    app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
-    assert not app.exception
-    assert any("Chưa có kho dữ liệu" in error.value for error in app.error)
-    assert not app.dataframe
-
+    assert not [s for s in api.context()["sources"] if s["id"].startswith("demo")]
+    with pytest.raises(api.ApiError, match="Chưa có kho dữ liệu"):
+        api.runs("store")
