@@ -36,7 +36,7 @@ Chuẩn bị hai cửa sổ trình duyệt và một cửa sổ Terminal (hoặc
 | 7 | 0:40 | Terminal: chạy lệnh `score-v3` cho mốc 14:15 | Phần trong phiên dùng WebSocket thật. Nhật ký 1,2 GB được nén còn 3,2 MB. Lệnh `rebuild-v3` dựng lại khớp từng sự kiện, nên thầy cô tái lập được mà không cần khóa SSI. |
 | 8 | 0:50 | Dashboard phát lại, mốc 14:15 | Bốn yếu tố, thêm mất cân bằng sổ lệnh ba mức. Đủ 30/30 mã. Có mũi tên so với mốc 14:14. |
 | 9 | 0:40 | Mốc 14:40 (phiên ATC) | Tình huống lỗi có kiểm soát: ngoài phiên khớp lệnh liên tục, sản phẩm từ chối xếp hạng và nêu lý do, thay vì đưa ra điểm gây hiểu nhầm. Tương tự với dữ liệu cũ quá 120 giây hoặc mất kết nối. |
-| 10 | 0:30 | Terminal: `python -X utf8 -m pytest -q` (hoặc chiếu kết quả có sẵn) | 390 kiểm thử tự động đạt, gồm lỗi REST 401/429/503, mất kết nối và gói trùng. Hạn chế: mẫu 29 phiên, thanh khoản thiên về mã lớn, khối ngoại gồm thỏa thuận. |
+| 10 | 0:30 | Terminal: `python -X utf8 -m pytest -q` (hoặc chiếu kết quả có sẵn) | 384 kiểm thử tự động đạt, gồm lỗi REST 401/429/503, mất kết nối và gói trùng. Hạn chế: mẫu 29 phiên, thanh khoản thiên về mã lớn, khối ngoại gồm thỏa thuận. |
 
 ## Câu hỏi bảo vệ thường gặp
 

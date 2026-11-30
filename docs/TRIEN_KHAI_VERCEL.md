@@ -15,10 +15,10 @@ Vercel (tự triển khai lại khi có commit) ◀─────────�
 | `api/index.py` | Hàm Python trên Vercel. Dùng lại đúng bộ xử lý của `src/web/server.py` |
 | `vercel.json` | Chuyển mọi đường dẫn về hàm trên; đóng gói `src/` và `webdata/` |
 | `requirements.txt` | Thư viện cho Vercel và các workflow SSI trên GitHub Actions, gồm `ssi-sdk` |
-| `requirements/local.txt` | Bộ đầy đủ cho máy cá nhân (Streamlit, pytest, SDK) |
+| `requirements/local.txt` | Bộ đầy đủ cho máy cá nhân (pytest, SDK) |
 | `requirements/windows-py313.lock.txt` | Phiên bản thư viện dùng khi cài bằng `CAI_THU_VIEN.ps1` trên Windows |
 | `.python-version` | Python 3.12 trên Vercel |
-| `.vercelignore` | Không đưa `.env`, `runtime/`, test, tài liệu và giao diện Streamlit lên Vercel |
+| `.vercelignore` | Không đưa `.env`, `runtime/`, test và tài liệu lên Vercel |
 | `.github/workflows/ssi-daily.yml` | Lịch lấy dữ liệu ngày, đánh giá nhiều phiên, commit kết quả |
 | `webdata/ssi_daily.sqlite` | Dữ liệu ngày thật (đã có sẵn 10 phiên từ 26/10 đến 06/11) |
 | `webdata/validation.json` | Kiểm chứng tính trước cho bốn cấu hình; kiểm SHA-256 dữ liệu và mã trước khi dùng |

@@ -910,25 +910,6 @@ def test_cli_v3_readiness_and_missing_keys_stop_before_network(monkeypatch, caps
     assert code == 2 and "fastconnect_v3" in out
 
 
-def test_streamlit_replays_a_v3_journal_with_v3_warnings(monkeypatch, tmp_path):
-    from streamlit.testing.v1 import AppTest
-    from src.config import PROJECT_ROOT
-    path = tmp_path / "v3-ui.sqlite"
-    collect_v3(path)
-    monkeypatch.setenv("APP_MODE", "replay")
-    monkeypatch.setenv("DATA_PROVIDER", "ssi")
-    monkeypatch.setenv("SSI_DATABASE", str(path))
-    app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
-    assert not app.exception
-    control = next(w for w in app.selectbox if w.label == "Mốc phát lại (UTC+7)")
-    option = next(o for o in control.options if "10:00:30" in o)
-    control.set_value(int(option.rsplit("#", 1)[1])).run()
-    assert not app.exception
-    table = app.dataframe[0].value
-    assert table["Hạng"].notna().sum() == 11
-    assert table["Cảnh báo"].str.contains("V3 không gửi trạng thái từng mã").all()
-
-
 # Frames as received from the live stream on 09/11/2026 (public market data).
 REAL_FRAMES = {
     "TRADE": {"data": {"a": "73354.24", "h": "74400", "l": "72700", "o": "73700", "p": "72900", "q": "100", "s": "MWG",

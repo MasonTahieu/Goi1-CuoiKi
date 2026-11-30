@@ -1,14 +1,10 @@
 from copy import deepcopy
-from io import BytesIO
+from io import StringIO
 import json
 
 import pandas as pd
 import pytest
-import streamlit as st
-from streamlit.testing.v1 import AppTest
 
-from src.app.journal_view import snapshot_frame
-from src.config import PROJECT_ROOT
 from src.data.ssi_journal import SSIJournal
 from src.finance.factors import factors
 from src.ranking.engine import percentile, rank_groups, rank_snapshot
@@ -17,6 +13,7 @@ from src.ssi_api.collect_sample import scenario
 from src.ssi_api.replay import replay
 from src.ssi_api.replay_sample import save_sample
 from src.ssi_api.stream_collector import Frame, StreamAuthFailed, StreamDisconnected
+from src.web import api
 
 
 def market_frame(kind, member, received, **values):
@@ -75,115 +72,97 @@ def market_journal(tmp_path_factory):
     return path, collected, events
 
 
-def control(app, label):
-    return next(widget for widget in app.selectbox if widget.label == label)
-
-
-def at(app, events, *, second=None, state=None):
+def moment(events, *, second=None, state=None):
+    """Event id of the replay moment, as the dashboard timeline offers it."""
     if state:
         match = next(event for event in events if event["channel"] == "connection"
                      and event["payload"].get("state") == state)
     else:
         match = next(event for event in reversed(events) if event["channel"] == "ssiDecoded"
                      and event["received_at"][17:19] == f"{second:02d}")
-    control(app, "Mốc phát lại (UTC+7)").set_value(match["event_id"]).run()
-    assert not app.exception and not app.error
     return match["event_id"]
 
 
 @pytest.fixture
-def journal_app(monkeypatch, market_journal):
-    path, _, _ = market_journal
+def web(monkeypatch, market_journal):
+    """The dashboard back end reading the synthetic journal as its local SSI store."""
+    path, collected, _ = market_journal
     monkeypatch.setenv("APP_MODE", "replay")
     monkeypatch.setenv("DATA_PROVIDER", "ssi")
     monkeypatch.setenv("SSI_DATABASE", str(path))
-    downloads = {}
 
-    def capture(label, data, **kwargs):
-        downloads[label] = data
+    def view(event_id, weights="balanced"):
+        data = api.snapshot("store", collected["run"], str(event_id), weights)
+        return data, data["groups"]["VN30"], {row["symbol"]: row for row in data["groups"]["VN30"]["rows"]}
 
-    monkeypatch.setattr(st, "download_button", capture)
-    app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
-    assert not app.exception and not app.error
-    return app, downloads
+    def csv_rows(event_id, weights="balanced"):
+        text = api.export_csv("store", collected["run"], str(event_id), weights)
+        return pd.read_csv(StringIO(text.lstrip("\ufeff")))
 
-
-def csv_rows(downloads):
-    return pd.read_csv(BytesIO(downloads["Tải bảng đang xem (CSV)"]))
+    return view, csv_rows
 
 
-def test_raw_ssi_to_ranked_ui_and_traceable_csv(market_journal, journal_app):
+def test_raw_ssi_to_ranked_dashboard_and_traceable_csv(market_journal, web):
     _, collected, events = market_journal
-    app, downloads = journal_app
-    event_id = at(app, events, second=1)
+    view, csv_rows = web
+    event_id = moment(events, second=1)
     assert collected["network_called"] is False
     raw = [event for event in events if event["channel"] == "ssiRaw"]
     assert len(raw) == 50  # 11 members x (X+R) x 2 baselines + 6 scripted frames
     assert raw[0]["payload"]["message"]["Content"]["LastPrice"] == 19500
-    table = app.dataframe[0].value
-    assert len(table) == table["Hạng"].count() == 11
-    probe = table.set_index("Mã").loc["HOSETEST11"]
-    assert probe[["Động lượng", "Thanh khoản", "Dòng tiền ngoại", "Cung–cầu"]].tolist() == [100, 0, 100, 20]
-    assert (probe["Điểm tổng"], probe["Hạng"]) == (55, 4)
-    before = csv_rows(downloads).set_index("symbol").loc["HOSETEST11"]
+    data, group, rows = view(event_id)
+    assert data["source"] == "synthetic" and data["run"] == collected["run"]
+    assert group["members"] == group["ranked"] == group["cohort_size"] == 11 and group["method"] == "intraday-v1"
+    probe = rows["HOSETEST11"]
+    assert [probe["scores"][f] for f in ("momentum", "liquidity", "foreign", "imbalance")] == [100, 0, 100, 20]
+    assert (probe["total"], probe["rank"]) == (55, 4)
+    assert probe["warnings"]  # foreign value estimated from volume x price
+    before = csv_rows(event_id).set_index("symbol").loc["HOSETEST11"]
     assert before["source"] == "synthetic" and before["run"] == collected["run"]
-    assert before["event_id"] == event_id and before["cohort_size"] == 11
-    assert before["method_version"] == "intraday-v1" and before["foreign_value_estimated"]
+    assert (before["rank"], before["total_score"], before["method_version"]) == (4, 55, "intraday-v1")
+    assert before["cohort_id"] == group["cohort_id"] and before["config_id"] == group["config_id"]
 
-    app.multiselect[0].set_value(["HOSETEST11"]).run()
-    assert not app.exception
-    filtered = csv_rows(downloads)
-    assert filtered["symbol"].tolist() == ["HOSETEST11"]
-    assert filtered.loc[0, ["rank", "total_score", "cohort_id", "config_id"]].tolist() == [
-        4, 55, before["cohort_id"], before["config_id"],
-    ]
-    control(app, "Trọng số").set_value("Ưu tiên động lượng 40/20/20/20").run()
-    assert not app.exception
-    updated = csv_rows(downloads).iloc[0]
+    updated = csv_rows(event_id, "momentum").set_index("symbol").loc["HOSETEST11"]
     assert (updated["rank"], updated["total_score"], updated["weight_momentum"]) == (1, 64, 0.4)
     assert updated["config_id"] != before["config_id"] and updated["cohort_id"] == before["cohort_id"]
 
 
-def test_ui_replays_null_gap_recovery_and_expired_auth(market_journal, journal_app):
+def test_dashboard_replays_null_gap_recovery_and_expired_auth(market_journal, web):
     path, collected, events = market_journal
-    app, downloads = journal_app
+    view, _ = web
     assert collected["counters"] == dict(received=51, decoded=50, merged=48, duplicate=1,
                                          rejected=1, decode_errors=1, reconnects=1)
     assert "PRIVATE_SENTINEL" not in json.dumps(events)
-    first_id = at(app, events, second=1)
-    first_cohort = csv_rows(downloads)["cohort_id"].iloc[0]
+    first_id = moment(events, second=1)
+    _, first, _ = view(first_id)
 
-    degraded_id = at(app, events, second=3)
-    degraded = csv_rows(downloads)
-    assert degraded["rank"].isna().all() and degraded["cohort_size"].eq(9).all()
-    assert degraded["cohort_id"].ne(first_cohort).all()
-    reasons = degraded.set_index("symbol")["quality_reason"]
-    assert "Thiếu trường" in reasons.loc["HOSETEST01"] and "9/10" in reasons.loc["HOSETEST11"]
+    degraded_id = moment(events, second=3)
+    _, degraded, rows = view(degraded_id)
+    assert degraded["ranked"] == 0 and degraded["cohort_size"] == 9  # degraded VN30 cohort stays unranked
+    assert degraded["cohort_id"] != first["cohort_id"]
+    assert rows["HOSETEST01"]["status"]["kind"] != "ranked" and rows["HOSETEST11"]["status"]["kind"] == "cohort"
     report = replay(path, collected["run"], through_event_id=degraded_id)
     probe = next(row for row in report["rows"] if row["symbol"] == "HOSETEST11")
     assert probe["payload"]["closePrice"] == 20500 and probe["payload"]["totalTradingValue"] == 100_000_000
     assert probe["field_received_at"]["totalTradingValue"] == "2026-11-04T10:00:02+07:00"
     assert probe["field_received_at"]["foreignBuyValue"] == "2026-11-04T10:00:01+07:00"
 
-    assert not app.exception
-    assert app.dataframe[0].value["Hạng"].count() == 0  # degraded VN30 cohort stays unranked
-    at(app, events, state="disconnected")
-    assert any("Mất kết nối" in notice.value for notice in app.warning)
-    assert app.dataframe[0].value["Hạng"].isna().all()
-    at(app, events, second=5)  # new epoch: only one trade for HOSETEST11, no baseline for the rest
-    assert app.dataframe[0].value["Hạng"].isna().all()
+    data, group, _ = view(moment(events, state="disconnected"))
+    assert data["connection"]["state"] == "disconnected" and data["connection"]["severity"] != "info"
+    assert group["ranked"] == 0
+    _, group, _ = view(moment(events, second=5))  # new epoch: only one trade for HOSETEST11, no baseline for the rest
+    assert group["ranked"] == 0
 
-    recovered_id = at(app, events, second=6)
-    assert app.dataframe[0].value["Hạng"].count() == 11
-    original = rank_groups(snapshot_frame(replay(path, collected["run"], through_event_id=first_id)))
-    recovered = rank_groups(snapshot_frame(replay(path, collected["run"], through_event_id=recovered_id)))
+    recovered_id = moment(events, second=6)
+    assert view(recovered_id)[1]["ranked"] == 11
+    original = rank_groups(api._journal_frame(replay(path, collected["run"], through_event_id=first_id)))
+    recovered = rank_groups(api._journal_frame(replay(path, collected["run"], through_event_id=recovered_id)))
     columns = ["symbol", "rank", "total_score", "cohort_id", "config_id"]
     pd.testing.assert_frame_equal(original[columns], recovered[columns])
     assert replay(path, collected["run"], through_event_id=recovered_id) == replay(
         path, collected["run"], through_event_id=recovered_id)
-    at(app, events, state="auth_failed")
-    assert any("Xác thực thất bại" in notice.value for notice in app.warning)
-    assert app.dataframe[0].value["Hạng"].isna().all()
+    data, group, _ = view(moment(events, state="auth_failed"))
+    assert data["connection"]["state"] == "auth_failed" and group["ranked"] == 0
 
 
 def test_unexpected_sdk_failure_closes_current_epoch_without_old_snapshot(tmp_path):

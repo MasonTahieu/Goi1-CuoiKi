@@ -9,8 +9,6 @@ from src.data.normalize import state_at
 from src.data.synthetic import demo_groups
 from src.ranking.engine import rank_groups, rank_snapshot
 from src.data.store import EventStore, read_events
-from streamlit.testing.v1 import AppTest
-from src.config import PROJECT_ROOT
 
 
 class FakeSession:
@@ -92,12 +90,3 @@ def test_daily_data_never_invents_intraday_book_or_session():
     with pytest.raises(ValueError):canonical_daily({"Foreignsellvaltotal":1,"Toreignsellvaltotal":2})
 
 
-def test_ui_offers_only_the_vn30_group(monkeypatch):
-    monkeypatch.setenv("APP_MODE","demo")
-    monkeypatch.setenv("DATA_PROVIDER","ssi")
-    app=AppTest.from_file(str(PROJECT_ROOT/"app.py"),default_timeout=30).run()
-    chooser=next(s for s in app.selectbox if s.label=="Nhóm so sánh")
-    assert list(chooser.options)==["VN30"]
-    assert not app.exception
-    assert len(app.dataframe[0].value)==12
-    assert all(s.startswith("DEMO") for s in app.dataframe[0].value["Mã"])

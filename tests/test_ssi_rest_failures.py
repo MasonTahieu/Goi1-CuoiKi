@@ -1,11 +1,7 @@
 import pytest
 import requests
-from streamlit.testing.v1 import AppTest
 
-from src.config import PROJECT_ROOT
-from src.data.store import TZ
 from src.neo_api.rest import AuthError, NeoError
-from src.ssi_api import collector
 from src.ssi_api.fake_stream import FakeClock
 from src.ssi_api.rest import SSIClient
 from src.ssi_api.settings import SSISettings
@@ -100,21 +96,23 @@ def test_http_401_invalidates_token_until_explicit_authentication(tmp_path):
     assert [call[0] for call in session.calls] == ["POST", "GET", "POST", "GET"]
 
 
-def test_rest_daily_snapshot_stays_unranked_in_ui_even_when_verified(monkeypatch, tmp_path):
+
+
+def test_rest_daily_snapshot_stays_unranked_on_the_dashboard_even_when_verified(monkeypatch, tmp_path):
     from datetime import datetime
+    from src.data.store import TZ
+    from src.ssi_api import collector
+    from src.web import api
 
     db = tmp_path / "daily.sqlite"
     day = datetime.now(TZ).strftime("%d/%m/%Y")
-    replies = [token()]
-    daily = []
-    for group, market in (("VN30", "HOSE"),):
-        symbols = [f"{market}DAY{i:02d}" for i in range(10)]
-        replies.append(page([{"IndexCode": group, "Exchange": market, "TotalSymbolNo": 10,
-                              "IndexComponent": [{"StockSymbol": symbol} for symbol in symbols]}]))
-        daily.append(page([{"Symbol": symbol, "Tradingdate": day, "Openprice": 100, "Closeprice": 102,
-                            "Totalmatchval": 10000, "Foreignbuyvaltotal": 1500,
-                            "Foreignsellvaltotal": 1000} for symbol in symbols]))
-    session = Session(replies + daily)
+    symbols = [f"HOSEDAY{i:02d}" for i in range(10)]
+    replies = [token(), page([{"IndexCode": "VN30", "Exchange": "HOSE", "TotalSymbolNo": 10,
+                               "IndexComponent": [{"StockSymbol": symbol} for symbol in symbols]}]),
+               page([{"Symbol": symbol, "Tradingdate": day, "Openprice": 100, "Closeprice": 102,
+                      "Totalmatchval": 10000, "Foreignbuyvaltotal": 1500,
+                      "Foreignsellvaltotal": 1000} for symbol in symbols])]
+    session = Session(replies)
     clock = FakeClock()
     monkeypatch.setattr(collector, "SSIClient", lambda settings: SSIClient(
         settings, session=session, sleep=clock.sleep, clock=clock.monotonic))
@@ -124,12 +122,6 @@ def test_rest_daily_snapshot_stays_unranked_in_ui_even_when_verified(monkeypatch
     monkeypatch.setenv("DATA_PROVIDER", "ssi")
     monkeypatch.setenv("SSI_DATABASE", str(db))
     monkeypatch.setenv("SSI_SEMANTICS_VERIFIED", "true")
-    app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30).run()
-    assert not app.exception and not app.error
-    for group in ("VN30",):
-        chooser = next(control for control in app.selectbox if control.label == "Nhóm so sánh")
-        chooser.set_value(group).run()
-        assert not app.exception
-        table = app.dataframe[0].value
-        assert len(table) == 10 and table["Hạng"].isna().all()
-        assert table["Lý do chưa xếp hạng"].str.contains("bidPrice1").all()
+    group = api.snapshot("store")["groups"]["VN30"]
+    assert group["members"] == 10 and group["ranked"] == 0
+    assert all("bidPrice1" in " ".join(row["status"]["details"]) for row in group["rows"])

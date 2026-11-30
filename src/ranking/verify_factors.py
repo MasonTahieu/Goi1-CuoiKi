@@ -161,7 +161,7 @@ def main():
         "Mỗi so sánh dùng cùng tập mã tại cùng một mốc. Cấu hình theo khối lượng dùng cho kiểm chứng offline.",
         "", "Đầu vào, thứ hạng và đóng góp từng mã có trong bảng chi tiết. [Mở JSON](doi_chieu.json)",
         "Tái tạo bằng `python -X utf8 -m src.ranking.verify_factors`.",
-        "", "Xem [đặc tả và điều kiện kiểm chứng SSI](../../docs/TASK_4_KIEM_CHUNG_BON_YEU_TO.md).", "",
+        "", "Xem [đặc tả phương pháp](../../report/CO_SO_PHUONG_PHAP.md).", "",
     ])
     (output / "KET_QUA_MAU.md").write_text("\n".join(lines), encoding="utf-8")
     print(str(output / "KET_QUA_MAU.md"))

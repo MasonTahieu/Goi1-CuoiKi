@@ -20,7 +20,7 @@
 | Stream | `src/ssi_api/v3_stream.py` | Bọc `WebSocketClient` của SDK và tắt tự nối lại. Mỗi lần nối lại collector tạo một lần kết nối mới và chờ dữ liệu nền mới |
 | Vận hành | `src/ssi_api/v3_ops.py`, `scripts/SSI_V3.ps1` | Smoke test, thu theo khung giờ, lấy lịch sử nhiều phiên, đối chiếu stream với REST |
 | Đánh giá | `src/analytics/sessions.py` | Độ phủ theo mốc, độ ổn định hạng, độ nhạy trọng số, khoảng cập nhật để chọn ngưỡng dữ liệu cũ |
-| Kiểm thử | `tests/test_ssi_v3.py` | 43 ca offline, gồm phát lại một nhật ký V3 trên giao diện Streamlit |
+| Kiểm thử | `tests/test_ssi_v3.py` | 43 ca offline, gồm phát lại một nhật ký V3 |
 
 ### Dữ liệu dùng từ V3
 
