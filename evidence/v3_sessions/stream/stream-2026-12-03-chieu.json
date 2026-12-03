@@ -1,0 +1,450 @@
+{
+  "schema_version": "ssi-v3-stream-window-1",
+  "window": "chieu",
+  "trading_date": "2026-12-03",
+  "run": "ssi-stream-70f04aaa190244418e22894b76e17522",
+  "stop_reason": "duration_limit",
+  "counters": {
+    "received": 186715,
+    "decoded": 186715,
+    "merged": 173035,
+    "duplicate": 13812,
+    "rejected": 0,
+    "decode_errors": 0,
+    "reconnects": 9
+  },
+  "acks": {
+    "ok": 1,
+    "error": 0
+  },
+  "reconciliation": {
+    "totalTradingVolume": {
+      "symbols": 30,
+      "median_ratio": 1.0,
+      "min_ratio": 1.0,
+      "max_ratio": 1.0
+    },
+    "totalTradingValue": {
+      "symbols": 30,
+      "median_ratio": 1.0000000201375525,
+      "min_ratio": 0.9999998709090356,
+      "max_ratio": 1.0000002932890548
+    },
+    "foreignBuyValue": {
+      "symbols": 29,
+      "median_ratio": 1.0,
+      "min_ratio": 1.0,
+      "max_ratio": 1.0
+    },
+    "foreignSellValue": {
+      "symbols": 30,
+      "median_ratio": 1.0,
+      "min_ratio": 1.0,
+      "max_ratio": 1.0
+    },
+    "openPrice": {
+      "symbols": 30,
+      "median_ratio": 1.0,
+      "min_ratio": 1.0,
+      "max_ratio": 1.0
+    },
+    "attempts": 3,
+    "checked_at": "2026-12-03T15:16:12.656042+07:00"
+  },
+  "finished_at": "2026-12-03T15:16:12.656208+07:00",
+  "lag_seconds": {
+    "ROOM": {
+      "count": 3838,
+      "p50": 17.96,
+      "p99": 27.38,
+      "min": 0.35,
+      "max": 28.12
+    },
+    "QUOTE": {
+      "count": 119299,
+      "p50": 0.76,
+      "p99": 18.6,
+      "min": 0.16,
+      "max": 22.26
+    },
+    "TRADE": {
+      "count": 63560,
+      "p50": 0.24,
+      "p99": 19.41,
+      "min": 0.15,
+      "max": 21.75
+    }
+  },
+  "gap_seconds": {
+    "ROOM": {
+      "count": 3808,
+      "p50": 60.01,
+      "p99": 60.52,
+      "min": 58.9,
+      "max": 120.19
+    },
+    "QUOTE": {
+      "count": 119269,
+      "p50": 0.52,
+      "p99": 15.38,
+      "min": 0.0,
+      "max": 223.12
+    },
+    "TRADE": {
+      "count": 63530,
+      "p50": 0.0,
+      "p99": 32.36,
+      "min": 0.0,
+      "max": 977.37
+    }
+  },
+  "session_flags": [
+    {
+      "at": "2026-12-03T13:00:00.689405+07:00",
+      "flag": "LO"
+    },
+    {
+      "at": "2026-12-03T13:00:00.807013+07:00",
+      "flag": "LO"
+    },
+    {
+      "at": "2026-12-03T13:00:01.185619+07:00",
+      "flag": "LO"
+    },
+    {
+      "at": "2026-12-03T14:30:00.825283+07:00",
+      "flag": "ATC"
+    },
+    {
+      "at": "2026-12-03T14:45:02.436936+07:00",
+      "flag": "C"
+    }
+  ],
+  "connections": [
+    {
+      "at": "2026-12-03T12:55:04.019021+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T12:55:05.650288+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T13:09:03.047204+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T13:09:07.155339+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T13:09:08.924935+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T13:23:07.090663+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T13:23:09.262365+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T13:23:11.510738+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T13:37:09.093502+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T13:37:11.416732+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T13:37:12.725755+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T13:51:09.026188+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T13:51:10.053092+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T13:51:11.870319+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T14:05:09.162136+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T14:05:11.544077+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T14:05:13.006876+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T14:19:09.030536+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T14:19:11.357411+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T14:19:12.776021+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T14:33:09.009713+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T14:33:11.130839+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T14:33:12.449956+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T14:47:09.310097+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T14:47:11.716183+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T14:47:12.873636+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T15:01:09.288550+07:00",
+      "state": "disconnected"
+    },
+    {
+      "at": "2026-12-03T15:01:11.552759+07:00",
+      "state": "connecting"
+    },
+    {
+      "at": "2026-12-03T15:01:12.858635+07:00",
+      "state": "connected"
+    },
+    {
+      "at": "2026-12-03T15:05:03.019275+07:00",
+      "state": "stopped"
+    }
+  ],
+  "evaluation": {
+    "first_received_at": "2026-12-03T12:55:04.019021+07:00",
+    "last_received_at": "2026-12-03T15:05:03.019275+07:00",
+    "checkpoints": [
+      {
+        "as_of": "2026-12-03T13:10:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 26,
+            "ranked": 26,
+            "reasons": {
+              "MISSING_FIELDS": 4
+            },
+            "spearman_vs_previous": null,
+            "top5_overlap_vs_previous": null,
+            "spearman_momentum_weights": 0.9472964278224748,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T13:25:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 29,
+            "ranked": 29,
+            "reasons": {
+              "MISSING_FIELDS": 1
+            },
+            "spearman_vs_previous": 0.9271047770849293,
+            "top5_overlap_vs_previous": 0.8,
+            "spearman_momentum_weights": 0.9457861302448329,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T13:40:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 30,
+            "ranked": 30,
+            "reasons": {},
+            "spearman_vs_previous": 0.8323065802245763,
+            "top5_overlap_vs_previous": 0.8,
+            "spearman_momentum_weights": 0.9291356159396832,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T13:55:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 30,
+            "ranked": 30,
+            "reasons": {},
+            "spearman_vs_previous": 0.8751391269506291,
+            "top5_overlap_vs_previous": 1.0,
+            "spearman_momentum_weights": 0.9599377046129358,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T14:10:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 29,
+            "ranked": 29,
+            "reasons": {
+              "STALE_FIELDS": 1
+            },
+            "spearman_vs_previous": 0.8461254222151752,
+            "top5_overlap_vs_previous": 0.6,
+            "spearman_momentum_weights": 0.9525803742657533,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T14:25:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 29,
+            "ranked": 29,
+            "reasons": {
+              "STALE_FIELDS": 1
+            },
+            "spearman_vs_previous": 0.8862423080985601,
+            "top5_overlap_vs_previous": 0.4,
+            "spearman_momentum_weights": 0.9443144090389222,
+            "spearman_foreign_volume": 1.0
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T14:40:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 0,
+            "ranked": 0,
+            "reasons": {
+              "MISSING_FIELDS": 30,
+              "SESSION_NOT_LO": 30,
+              "INVALID_VALUES": 1
+            },
+            "spearman_vs_previous": null,
+            "top5_overlap_vs_previous": null,
+            "spearman_momentum_weights": null,
+            "spearman_foreign_volume": null
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T14:55:04.019021+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 0,
+            "ranked": 0,
+            "reasons": {
+              "MISSING_FIELDS": 30,
+              "SESSION_NOT_LO": 30
+            },
+            "spearman_vs_previous": null,
+            "top5_overlap_vs_previous": null,
+            "spearman_momentum_weights": null,
+            "spearman_foreign_volume": null
+          }
+        }
+      },
+      {
+        "as_of": "2026-12-03T15:05:03.019275+07:00",
+        "groups": {
+          "VN30": {
+            "members": 30,
+            "data_usable": 0,
+            "ranked": 0,
+            "reasons": {
+              "CONNECTION_NOT_ACTIVE": 30,
+              "MISSING_FIELDS": 30,
+              "SESSION_NOT_LO": 30
+            },
+            "spearman_vs_previous": null,
+            "top5_overlap_vs_previous": null,
+            "spearman_momentum_weights": null,
+            "spearman_foreign_volume": null
+          }
+        }
+      }
+    ],
+    "update_intervals": {
+      "trade": {
+        "gaps": 27693,
+        "p50": 2.368,
+        "p90": 14.786399999999984,
+        "p95": 19.643999999999988,
+        "p99": 45.2187199999996,
+        "share_within": {
+          "30": 0.9762033726934605,
+          "60": 0.9951251218719532,
+          "120": 0.9991333549994583,
+          "300": 0.9999638897916441,
+          "600": 1.0
+        }
+      },
+      "quote": {
+        "gaps": 59564,
+        "p50": 1.0,
+        "p90": 5.0,
+        "p95": 8.0,
+        "p99": 18.0,
+        "share_within": {
+          "30": 0.9971291384057485,
+          "60": 0.9997145927070042,
+          "120": 0.9999328453428246,
+          "300": 1.0,
+          "600": 1.0
+        }
+      },
+      "foreign": {
+        "gaps": 2445,
+        "p50": 60.0,
+        "p90": 60.0,
+        "p95": 60.0,
+        "p99": 60.0,
+        "share_within": {
+          "30": 0.0,
+          "60": 1.0,
+          "120": 1.0,
+          "300": 1.0,
+          "600": 1.0
+        }
+      }
+    },
+    "exploratory_ranking": true
+  }
+}
