@@ -3,10 +3,10 @@
   "ranking_method": "daily-v2",
   "foreign": "value",
   "group": "VN30",
-  "sessions": 34,
+  "sessions": 35,
   "date_from": "2026-10-19",
-  "date_to": "2026-12-04",
-  "pairs": 32,
+  "date_to": "2026-12-07",
+  "pairs": 33,
   "skipped_pairs": [
     {
       "date": "2026-11-23",
@@ -27,7 +27,7 @@
   },
   "adjustment": {
     "tolerance_pp": 0.3,
-    "compared": 990,
+    "compared": 1020,
     "flagged": [
       {
         "symbol": "FPT",
@@ -957,50 +957,78 @@
           "top_minus_bottom_pp": -0.3193211189639088,
           "ic_close": -0.3454727890790059,
           "top_minus_bottom_close_pp": -0.782
+        },
+        {
+          "date": "2026-12-04",
+          "next_date": "2026-12-07",
+          "ranked": 29,
+          "evaluated": 29,
+          "missing_future": [],
+          "top_symbols": [
+            "FPT",
+            "MBB",
+            "MSN",
+            "MWG",
+            "TCB"
+          ],
+          "bottom_symbols": [
+            "SHB",
+            "TCX",
+            "VIB",
+            "VPL",
+            "VRE"
+          ],
+          "config_id": "ad1cd2600b17",
+          "spread_reason": null,
+          "spread_close_reason": null,
+          "ic": -0.003204338278263456,
+          "top_minus_bottom_pp": 0.6987845204496157,
+          "ic_close": -0.1025514676299455,
+          "top_minus_bottom_close_pp": 0.28800000000000014
         }
       ],
       "ic": {
-        "pairs": 32,
-        "mean": -0.0009401493255568943,
-        "sd": 0.2173505004790112,
-        "positive_share": 0.46875
+        "pairs": 33,
+        "mean": -0.0010087611120025476,
+        "sd": 0.2139278071142182,
+        "positive_share": 0.45454545454545453
       },
       "top_minus_bottom_pp": {
-        "pairs": 32,
-        "mean": -0.06725375755161875,
-        "sd": 0.7814070963617751,
-        "positive_share": 0.34375
+        "pairs": 33,
+        "mean": -0.04404047640006619,
+        "sd": 0.7805755276361748,
+        "positive_share": 0.36363636363636365
       },
       "ic_close": {
-        "pairs": 32,
-        "mean": -0.06606053870501805,
-        "sd": 0.22940294006602935,
-        "positive_share": 0.34375
+        "pairs": 33,
+        "mean": -0.06716632443001584,
+        "sd": 0.22587940733003645,
+        "positive_share": 0.3333333333333333
       },
       "top_minus_bottom_close_pp": {
-        "pairs": 32,
-        "mean": -0.20831249999999998,
-        "sd": 0.7370652934874896,
-        "positive_share": 0.3125
+        "pairs": 33,
+        "mean": -0.19327272727272726,
+        "sd": 0.730583763233902,
+        "positive_share": 0.3333333333333333
       },
       "factor_ic": {
         "momentum": {
-          "pairs": 32,
-          "mean": 0.00021498896463824444,
-          "sd": 0.2042967575915216,
-          "positive_share": 0.5
+          "pairs": 33,
+          "mean": -0.0007400126328703802,
+          "sd": 0.2011541092714109,
+          "positive_share": 0.48484848484848486
         },
         "liquidity": {
-          "pairs": 32,
-          "mean": -0.011273095905626859,
-          "sd": 0.19713343137033096,
-          "positive_share": 0.46875
+          "pairs": 33,
+          "mean": -0.009930844614054274,
+          "sd": 0.19418192283320812,
+          "positive_share": 0.48484848484848486
         },
         "foreign": {
-          "pairs": 32,
-          "mean": -0.000718437676901806,
-          "sd": 0.17748261447636982,
-          "positive_share": 0.46875
+          "pairs": 33,
+          "mean": -0.000338227796511546,
+          "sd": 0.17470109174051776,
+          "positive_share": 0.48484848484848486
         }
       },
       "screening": {
@@ -1011,156 +1039,156 @@
           {
             "kind": "ablation",
             "name": "foreign",
-            "scenarios": 34,
-            "mean_jaccard": 0.5586601307189542,
+            "scenarios": 35,
+            "mean_jaccard": 0.5617460317460317,
             "min_jaccard": 0.0,
-            "mean_rank_correlation": 0.854582718043733,
-            "changed_scenarios": 33,
-            "mean_removed": 1.5294117647058822,
-            "mean_added": 1.7941176470588236
+            "mean_rank_correlation": 0.8561856627315773,
+            "changed_scenarios": 34,
+            "mean_removed": 1.5142857142857142,
+            "mean_added": 1.7714285714285714
           },
           {
             "kind": "ablation",
             "name": "liquidity",
-            "scenarios": 34,
-            "mean_jaccard": 0.5600140056022409,
+            "scenarios": 35,
+            "mean_jaccard": 0.5562585034013605,
             "min_jaccard": 0.1,
-            "mean_rank_correlation": 0.8574066307950463,
-            "changed_scenarios": 32,
-            "mean_removed": 1.5588235294117647,
-            "mean_added": 1.5588235294117647
+            "mean_rank_correlation": 0.858442420281547,
+            "changed_scenarios": 33,
+            "mean_removed": 1.5714285714285714,
+            "mean_added": 1.5714285714285714
           },
           {
             "kind": "ablation",
             "name": "momentum",
-            "scenarios": 34,
-            "mean_jaccard": 0.5421918767507004,
+            "scenarios": 35,
+            "mean_jaccard": 0.5389455782312925,
             "min_jaccard": 0.25,
-            "mean_rank_correlation": 0.8538831024880641,
-            "changed_scenarios": 33,
-            "mean_removed": 1.6176470588235294,
-            "mean_added": 1.6470588235294117
+            "mean_rank_correlation": 0.8551855567270038,
+            "changed_scenarios": 34,
+            "mean_removed": 1.6285714285714286,
+            "mean_added": 1.6571428571428573
           },
           {
             "kind": "missing",
             "name": "one_missing_member",
-            "scenarios": 1002,
-            "mean_jaccard": 0.9263655229224091,
+            "scenarios": 1031,
+            "mean_jaccard": 0.9267277877850139,
             "min_jaccard": 0.4444444444444444,
-            "mean_rank_correlation": 0.9990512457311479,
-            "changed_scenarios": 278,
-            "mean_removed": 0.22654690618762474,
-            "mean_added": 0.23253493013972057
+            "mean_rank_correlation": 0.999038017026309,
+            "changed_scenarios": 283,
+            "mean_removed": 0.22502424830261883,
+            "mean_added": 0.2318137730358875
           },
           {
             "kind": "single_factor",
             "name": "foreign",
-            "scenarios": 34,
-            "mean_jaccard": 0.3891106442577031,
+            "scenarios": 35,
+            "mean_jaccard": 0.3851360544217687,
             "min_jaccard": 0.1111111111111111,
-            "mean_rank_correlation": 0.7433269074492134,
-            "changed_scenarios": 33,
-            "mean_removed": 2.4705882352941178,
-            "mean_added": 2.264705882352941
+            "mean_rank_correlation": 0.7450518457461345,
+            "changed_scenarios": 34,
+            "mean_removed": 2.4857142857142858,
+            "mean_added": 2.2857142857142856
           },
           {
             "kind": "single_factor",
             "name": "liquidity",
-            "scenarios": 34,
-            "mean_jaccard": 0.2767156862745098,
+            "scenarios": 35,
+            "mean_jaccard": 0.2810544217687075,
             "min_jaccard": 0.0,
-            "mean_rank_correlation": 0.5282491804380927,
-            "changed_scenarios": 34,
-            "mean_removed": 3.1176470588235294,
-            "mean_added": 2.911764705882353
+            "mean_rank_correlation": 0.5311235965863236,
+            "changed_scenarios": 35,
+            "mean_removed": 3.085714285714286,
+            "mean_added": 2.8857142857142857
           },
           {
             "kind": "single_factor",
             "name": "momentum",
-            "scenarios": 34,
-            "mean_jaccard": 0.42263071895424836,
+            "scenarios": 35,
+            "mean_jaccard": 0.4176984126984127,
             "min_jaccard": 0.1111111111111111,
-            "mean_rank_correlation": 0.7128939068808052,
-            "changed_scenarios": 34,
-            "mean_removed": 2.235294117647059,
-            "mean_added": 2.1176470588235294
+            "mean_rank_correlation": 0.7132156565507742,
+            "changed_scenarios": 35,
+            "mean_removed": 2.257142857142857,
+            "mean_added": 2.142857142857143
           },
           {
             "kind": "weights",
             "name": "foreign+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.92296918767507,
+            "scenarios": 35,
+            "mean_jaccard": 0.9156462585034012,
             "min_jaccard": 0.6666666666666666,
-            "mean_rank_correlation": 0.9910381644161826,
-            "changed_scenarios": 11,
-            "mean_removed": 0.3235294117647059,
-            "mean_added": 0.14705882352941177
+            "mean_rank_correlation": 0.9910758131908434,
+            "changed_scenarios": 12,
+            "mean_removed": 0.34285714285714286,
+            "mean_added": 0.17142857142857143
           },
           {
             "kind": "weights",
             "name": "foreign-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8669467787114845,
+            "scenarios": 35,
+            "mean_jaccard": 0.8707482993197279,
             "min_jaccard": 0.42857142857142855,
-            "mean_rank_correlation": 0.9874118651794006,
+            "mean_rank_correlation": 0.9874122028968204,
             "changed_scenarios": 16,
-            "mean_removed": 0.5,
-            "mean_added": 0.3235294117647059
+            "mean_removed": 0.4857142857142857,
+            "mean_added": 0.3142857142857143
           },
           {
             "kind": "weights",
             "name": "liquidity+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8620448179271709,
+            "scenarios": 35,
+            "mean_jaccard": 0.8659863945578231,
             "min_jaccard": 0.42857142857142855,
-            "mean_rank_correlation": 0.9864899246476267,
+            "mean_rank_correlation": 0.9864672816606953,
             "changed_scenarios": 16,
-            "mean_removed": 0.5294117647058824,
-            "mean_added": 0.3235294117647059
+            "mean_removed": 0.5142857142857142,
+            "mean_added": 0.3142857142857143
           },
           {
             "kind": "weights",
             "name": "liquidity-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8508403361344539,
+            "scenarios": 35,
+            "mean_jaccard": 0.8455782312925171,
             "min_jaccard": 0.6666666666666666,
-            "mean_rank_correlation": 0.9836867495804151,
-            "changed_scenarios": 18,
-            "mean_removed": 0.5294117647058824,
-            "mean_added": 0.38235294117647056
+            "mean_rank_correlation": 0.9837653352507191,
+            "changed_scenarios": 19,
+            "mean_removed": 0.5428571428571428,
+            "mean_added": 0.4
           },
           {
             "kind": "weights",
             "name": "momentum",
-            "scenarios": 34,
-            "mean_jaccard": 0.7631302521008403,
+            "scenarios": 35,
+            "mean_jaccard": 0.7651360544217686,
             "min_jaccard": 0.375,
-            "mean_rank_correlation": 0.9521119438413898,
-            "changed_scenarios": 25,
-            "mean_removed": 0.7647058823529411,
-            "mean_added": 0.7647058823529411
+            "mean_rank_correlation": 0.9522917557664239,
+            "changed_scenarios": 26,
+            "mean_removed": 0.7428571428571429,
+            "mean_added": 0.7714285714285715
           },
           {
             "kind": "weights",
             "name": "momentum+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.9033613445378151,
+            "scenarios": 35,
+            "mean_jaccard": 0.9061224489795918,
             "min_jaccard": 0.6666666666666666,
-            "mean_rank_correlation": 0.990176824128001,
+            "mean_rank_correlation": 0.9901052089986613,
             "changed_scenarios": 13,
-            "mean_removed": 0.38235294117647056,
-            "mean_added": 0.20588235294117646
+            "mean_removed": 0.37142857142857144,
+            "mean_added": 0.2
           },
           {
             "kind": "weights",
             "name": "momentum-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8382352941176471,
+            "scenarios": 35,
+            "mean_jaccard": 0.8428571428571429,
             "min_jaccard": 0.3333333333333333,
-            "mean_rank_correlation": 0.9867249324046149,
+            "mean_rank_correlation": 0.9868012646154881,
             "changed_scenarios": 18,
-            "mean_removed": 0.6176470588235294,
-            "mean_added": 0.4117647058823529
+            "mean_removed": 0.6,
+            "mean_added": 0.4
           }
         ],
         "details": [
@@ -71436,6 +71464,2011 @@
               "common_size": 28,
               "rank_correlation": 0.9994522423647684
             }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "momentum",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "MCH",
+              "STB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 2,
+            "jaccard": 0.25,
+            "removed": [
+              "HPG",
+              "MBB",
+              "VIC"
+            ],
+            "added": [
+              "MCH",
+              "VJC",
+              "VNM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.7241551453297229
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "momentum",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "TCB",
+              "VHM"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.42857142857142855,
+            "removed": [
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "TCB",
+              "VHM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.8994690008509525
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "liquidity",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "STB",
+              "VHM",
+              "VIC",
+              "VPB"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.42857142857142855,
+            "removed": [
+              "HPG",
+              "MBB"
+            ],
+            "added": [
+              "VHM",
+              "VPB"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.628853745626173
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "liquidity",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.42857142857142855,
+            "removed": [
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "VJC",
+              "VNM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.8936592628225744
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "foreign",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "CTG",
+              "HPG",
+              "MBB",
+              "VIB",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 2,
+            "jaccard": 0.25,
+            "removed": [
+              "FPT",
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "CTG",
+              "VIB",
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.8036997478414504
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "foreign",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "MBB"
+            ],
+            "added": [
+              "VNM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9106857821182806
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "momentum",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 5,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [],
+            "added": [
+              "VNM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9584053612175867
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "momentum-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9893965597851794,
+            "weights": {
+              "momentum": 0.25925925925925924,
+              "liquidity": 0.3703703703703704,
+              "foreign": 0.3703703703703704
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "momentum+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9876702946011076,
+            "weights": {
+              "momentum": 0.3939393939393939,
+              "liquidity": 0.303030303030303,
+              "foreign": 0.303030303030303
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "liquidity-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "STB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9864372480410559,
+            "weights": {
+              "momentum": 0.3703703703703704,
+              "liquidity": 0.25925925925925924,
+              "foreign": 0.3703703703703704
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "liquidity+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9856974201050256,
+            "weights": {
+              "momentum": 0.303030303030303,
+              "liquidity": 0.3939393939393939,
+              "foreign": 0.303030303030303
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "foreign-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9874236852890972,
+            "weights": {
+              "momentum": 0.3703703703703704,
+              "liquidity": 0.3703703703703704,
+              "foreign": 0.25925925925925924
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "foreign+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "STB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9923558715293024,
+            "weights": {
+              "momentum": 0.303030303030303,
+              "liquidity": 0.303030303030303,
+              "foreign": 0.3939393939393939
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "ACB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9993143546468907,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9993143546468907
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "BID",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9982185302991916,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9982185302991916
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "BSR",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986269388004282,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986269388004282
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "CTG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979415491250312,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979415491250312
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "FPT",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 5,
+            "other_size": 6,
+            "overlap": 4,
+            "jaccard": 0.5714285714285714,
+            "removed": [
+              "FPT"
+            ],
+            "added": [
+              "VJC",
+              "VNM"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9993137900508757,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "other_top": [
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC",
+                "VNM"
+              ],
+              "base_size": 5,
+              "other_size": 6,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [],
+              "added": [
+                "VNM"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9993137900508757
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "GAS",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979423393310984,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979423393310984
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "HDB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9983539470366031,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9983539470366031
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "HPG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "MBB",
+              "STB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "HPG"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9994513407678884,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "other_top": [
+                "FPT",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9994513407678884
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "LPB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9972565533053183,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9972565533053183
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MBB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "MBB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9983539470366033,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9983539470366033
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MCH",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989026439022455,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989026439022455
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MSN",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.999588618426198,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.999588618426198
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MWG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.999039996791496,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.999039996791496
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SAB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.998628784364843,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.998628784364843
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SHB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 1.0,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 1.0
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SSB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9980783177404313,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9980783177404313
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SSI",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979431013214726,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979431013214726
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "STB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "STB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9990406733185461,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "VIC",
+                "VJC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "VIC",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9990406733185461
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "TCB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989030575821913,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989030575821913
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "TCX",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9982170643394441,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9982170643394441
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VCB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9995886184261981,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9995886184261981
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VHM",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9987664470438739,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9987664470438739
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VIB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979403046274499,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979403046274499
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VIC",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VJC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.6666666666666666,
+            "removed": [
+              "VIC"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9990406733185458,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VJC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9990406733185458
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VJC",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979424243873712,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979424243873712
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VNM",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979415491250312,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979415491250312
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VPB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9982179668838871,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9982179668838871
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VPL",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986278814489574,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986278814489574
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VRE",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 5,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9976659180664352,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9976659180664352
+            }
           }
         ],
         "excluded_sessions": [],
@@ -72354,50 +74387,81 @@
           "top_minus_bottom_pp": -0.24651486619161156,
           "ic_close": -0.3354120350447676,
           "top_minus_bottom_close_pp": -0.8980000000000001
+        },
+        {
+          "date": "2026-12-04",
+          "next_date": "2026-12-07",
+          "ranked": 29,
+          "evaluated": 29,
+          "missing_future": [],
+          "top_symbols": [
+            "FPT",
+            "MBB",
+            "MSN",
+            "MWG",
+            "TCB"
+          ],
+          "bottom_symbols": [
+            "LPB",
+            "SHB",
+            "TCX",
+            "VHM",
+            "VIB",
+            "VNM",
+            "VPL",
+            "VRE"
+          ],
+          "config_id": "40271fc536f0",
+          "spread_reason": null,
+          "spread_close_reason": null,
+          "ic": -0.0024694438529052603,
+          "top_minus_bottom_pp": 0.7176883678537209,
+          "ic_close": -0.11138564958505001,
+          "top_minus_bottom_close_pp": 0.35450000000000004
         }
       ],
       "ic": {
-        "pairs": 32,
-        "mean": 0.005366786329290231,
-        "sd": 0.21807101027205864,
-        "positive_share": 0.5
+        "pairs": 33,
+        "mean": 0.00512932480861764,
+        "sd": 0.21464094122901642,
+        "positive_share": 0.48484848484848486
       },
       "top_minus_bottom_pp": {
-        "pairs": 32,
-        "mean": 0.03815841540240218,
-        "sd": 0.7942731863512075,
-        "positive_share": 0.53125
+        "pairs": 33,
+        "mean": 0.05875023214335123,
+        "sd": 0.7906629918002188,
+        "positive_share": 0.5454545454545454
       },
       "ic_close": {
-        "pairs": 32,
-        "mean": -0.06194244757928952,
-        "sd": 0.22313083435344236,
-        "positive_share": 0.34375
+        "pairs": 33,
+        "mean": -0.06344072642794893,
+        "sd": 0.21978533539413309,
+        "positive_share": 0.3333333333333333
       },
       "top_minus_bottom_close_pp": {
-        "pairs": 32,
-        "mean": -0.15076785714285715,
-        "sd": 0.722740120311791,
-        "positive_share": 0.46875
+        "pairs": 33,
+        "mean": -0.13545670995670997,
+        "sd": 0.7167747009976785,
+        "positive_share": 0.48484848484848486
       },
       "factor_ic": {
         "momentum": {
-          "pairs": 32,
-          "mean": 0.00021498896463824444,
-          "sd": 0.2042967575915216,
-          "positive_share": 0.5
+          "pairs": 33,
+          "mean": -0.0007400126328703802,
+          "sd": 0.2011541092714109,
+          "positive_share": 0.48484848484848486
         },
         "liquidity": {
-          "pairs": 32,
-          "mean": -0.011273095905626859,
-          "sd": 0.19713343137033096,
-          "positive_share": 0.46875
+          "pairs": 33,
+          "mean": -0.009930844614054274,
+          "sd": 0.19418192283320812,
+          "positive_share": 0.48484848484848486
         },
         "foreign": {
-          "pairs": 32,
-          "mean": -0.000718437676901806,
-          "sd": 0.17748261447636982,
-          "positive_share": 0.46875
+          "pairs": 33,
+          "mean": -0.000338227796511546,
+          "sd": 0.17470109174051776,
+          "positive_share": 0.48484848484848486
         }
       },
       "screening": {
@@ -72408,156 +74472,156 @@
           {
             "kind": "ablation",
             "name": "foreign",
-            "scenarios": 34,
-            "mean_jaccard": 0.6275676937441643,
+            "scenarios": 35,
+            "mean_jaccard": 0.6300453514739228,
             "min_jaccard": 0.25,
-            "mean_rank_correlation": 0.9364623556236384,
-            "changed_scenarios": 32,
-            "mean_removed": 1.2647058823529411,
-            "mean_added": 1.2647058823529411
+            "mean_rank_correlation": 0.9370374775616307,
+            "changed_scenarios": 33,
+            "mean_removed": 1.2571428571428571,
+            "mean_added": 1.2571428571428571
           },
           {
             "kind": "ablation",
             "name": "liquidity",
-            "scenarios": 34,
-            "mean_jaccard": 0.6670751633986929,
+            "scenarios": 35,
+            "mean_jaccard": 0.664342403628118,
             "min_jaccard": 0.2222222222222222,
-            "mean_rank_correlation": 0.9288791124974936,
-            "changed_scenarios": 29,
-            "mean_removed": 1.1764705882352942,
-            "mean_added": 1.088235294117647
+            "mean_rank_correlation": 0.9291844514323064,
+            "changed_scenarios": 30,
+            "mean_removed": 1.2,
+            "mean_added": 1.0857142857142856
           },
           {
             "kind": "ablation",
             "name": "momentum",
-            "scenarios": 34,
-            "mean_jaccard": 0.41789215686274506,
+            "scenarios": 35,
+            "mean_jaccard": 0.41666666666666663,
             "min_jaccard": 0.0,
-            "mean_rank_correlation": 0.6944561249849319,
-            "changed_scenarios": 34,
-            "mean_removed": 2.235294117647059,
-            "mean_added": 2.264705882352941
+            "mean_rank_correlation": 0.6965184643459696,
+            "changed_scenarios": 35,
+            "mean_removed": 2.257142857142857,
+            "mean_added": 2.257142857142857
           },
           {
             "kind": "missing",
             "name": "one_missing_member",
-            "scenarios": 1002,
-            "mean_jaccard": 0.9176290276589678,
+            "scenarios": 1031,
+            "mean_jaccard": 0.9166666666666667,
             "min_jaccard": 0.5,
-            "mean_rank_correlation": 0.9990143491626489,
-            "changed_scenarios": 331,
-            "mean_removed": 0.24750499001996007,
-            "mean_added": 0.26447105788423153
+            "mean_rank_correlation": 0.9990073742586713,
+            "changed_scenarios": 347,
+            "mean_removed": 0.2560620756547042,
+            "mean_added": 0.26285160038797284
           },
           {
             "kind": "single_factor",
             "name": "foreign",
-            "scenarios": 34,
-            "mean_jaccard": 0.3668534080298786,
+            "scenarios": 35,
+            "mean_jaccard": 0.3627210884353741,
             "min_jaccard": 0.1,
-            "mean_rank_correlation": 0.6659936945038949,
-            "changed_scenarios": 34,
-            "mean_removed": 2.5588235294117645,
-            "mean_added": 2.3529411764705883
+            "mean_rank_correlation": 0.668041673019454,
+            "changed_scenarios": 35,
+            "mean_removed": 2.6,
+            "mean_added": 2.3714285714285714
           },
           {
             "kind": "single_factor",
             "name": "liquidity",
-            "scenarios": 34,
-            "mean_jaccard": 0.25583566760037346,
+            "scenarios": 35,
+            "mean_jaccard": 0.25924036281179136,
             "min_jaccard": 0.0,
-            "mean_rank_correlation": 0.38277941055116693,
-            "changed_scenarios": 34,
-            "mean_removed": 3.235294117647059,
-            "mean_added": 3.0294117647058822
+            "mean_rank_correlation": 0.38581863058217397,
+            "changed_scenarios": 35,
+            "mean_removed": 3.2285714285714286,
+            "mean_added": 3.0
           },
           {
             "kind": "single_factor",
             "name": "momentum",
-            "scenarios": 34,
-            "mean_jaccard": 0.5321078431372549,
+            "scenarios": 35,
+            "mean_jaccard": 0.5276190476190475,
             "min_jaccard": 0.25,
-            "mean_rank_correlation": 0.8698765497528174,
-            "changed_scenarios": 34,
-            "mean_removed": 1.7058823529411764,
-            "mean_added": 1.588235294117647
+            "mean_rank_correlation": 0.8699366025929319,
+            "changed_scenarios": 35,
+            "mean_removed": 1.7428571428571429,
+            "mean_added": 1.6
           },
           {
             "kind": "weights",
             "name": "balanced",
-            "scenarios": 34,
-            "mean_jaccard": 0.7631302521008403,
+            "scenarios": 35,
+            "mean_jaccard": 0.7651360544217686,
             "min_jaccard": 0.375,
-            "mean_rank_correlation": 0.9521119438413895,
-            "changed_scenarios": 25,
-            "mean_removed": 0.7647058823529411,
-            "mean_added": 0.7647058823529411
+            "mean_rank_correlation": 0.9522917557664238,
+            "changed_scenarios": 26,
+            "mean_removed": 0.7714285714285715,
+            "mean_added": 0.7428571428571429
           },
           {
             "kind": "weights",
             "name": "foreign+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8795518207282913,
+            "scenarios": 35,
+            "mean_jaccard": 0.870748299319728,
             "min_jaccard": 0.5714285714285714,
-            "mean_rank_correlation": 0.9894820782540028,
-            "changed_scenarios": 15,
-            "mean_removed": 0.47058823529411764,
-            "mean_added": 0.2647058823529412
+            "mean_rank_correlation": 0.9895043191418718,
+            "changed_scenarios": 16,
+            "mean_removed": 0.5142857142857142,
+            "mean_added": 0.2857142857142857
           },
           {
             "kind": "weights",
             "name": "foreign-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8312324929971988,
+            "scenarios": 35,
+            "mean_jaccard": 0.8312925170068026,
             "min_jaccard": 0.42857142857142855,
-            "mean_rank_correlation": 0.9873744906708825,
-            "changed_scenarios": 19,
-            "mean_removed": 0.6176470588235294,
-            "mean_added": 0.4411764705882353
+            "mean_rank_correlation": 0.9872350274159649,
+            "changed_scenarios": 20,
+            "mean_removed": 0.6285714285714286,
+            "mean_added": 0.42857142857142855
           },
           {
             "kind": "weights",
             "name": "liquidity+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8599439775910364,
+            "scenarios": 35,
+            "mean_jaccard": 0.8591836734693877,
             "min_jaccard": 0.5714285714285714,
-            "mean_rank_correlation": 0.9863931070062355,
-            "changed_scenarios": 17,
-            "mean_removed": 0.5294117647058824,
-            "mean_added": 0.3235294117647059
+            "mean_rank_correlation": 0.98640150024455,
+            "changed_scenarios": 18,
+            "mean_removed": 0.5428571428571428,
+            "mean_added": 0.3142857142857143
           },
           {
             "kind": "weights",
             "name": "liquidity-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8130252100840336,
+            "scenarios": 35,
+            "mean_jaccard": 0.8061224489795918,
             "min_jaccard": 0.42857142857142855,
-            "mean_rank_correlation": 0.9838686953649036,
-            "changed_scenarios": 20,
-            "mean_removed": 0.6764705882352942,
-            "mean_added": 0.5
+            "mean_rank_correlation": 0.9837237989304652,
+            "changed_scenarios": 21,
+            "mean_removed": 0.7142857142857143,
+            "mean_added": 0.5142857142857142
           },
           {
             "kind": "weights",
             "name": "momentum+0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.8795518207282913,
+            "scenarios": 35,
+            "mean_jaccard": 0.8782312925170068,
             "min_jaccard": 0.5714285714285714,
-            "mean_rank_correlation": 0.9941774253084833,
-            "changed_scenarios": 15,
-            "mean_removed": 0.47058823529411764,
-            "mean_added": 0.2647058823529412
+            "mean_rank_correlation": 0.9941676675026591,
+            "changed_scenarios": 16,
+            "mean_removed": 0.4857142857142857,
+            "mean_added": 0.2571428571428571
           },
           {
             "kind": "weights",
             "name": "momentum-0.1",
-            "scenarios": 34,
-            "mean_jaccard": 0.9068627450980393,
+            "scenarios": 35,
+            "mean_jaccard": 0.9047619047619048,
             "min_jaccard": 0.6666666666666666,
-            "mean_rank_correlation": 0.9925313462894835,
-            "changed_scenarios": 14,
-            "mean_removed": 0.35294117647058826,
-            "mean_added": 0.20588235294117646
+            "mean_rank_correlation": 0.9925686442584934,
+            "changed_scenarios": 15,
+            "mean_removed": 0.37142857142857144,
+            "mean_added": 0.2
           }
         ],
         "details": [
@@ -143043,6 +145107,2175 @@
               ],
               "common_size": 28,
               "rank_correlation": 0.998490471869324
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "momentum",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "MCH",
+              "STB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.375,
+            "removed": [
+              "HPG",
+              "MBB",
+              "VIC"
+            ],
+            "added": [
+              "MCH",
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.8719783991568261
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "momentum",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "TCB",
+              "VHM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.375,
+            "removed": [
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "added": [
+              "TCB",
+              "VHM"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.7666380026212531
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "liquidity",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "STB",
+              "VHM",
+              "VIC",
+              "VPB"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 3,
+            "jaccard": 0.375,
+            "removed": [
+              "HPG",
+              "MBB",
+              "VNM"
+            ],
+            "added": [
+              "VHM",
+              "VPB"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.4891521116364151
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "liquidity",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.5714285714285714,
+            "removed": [
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9395659752159407
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "single_factor",
+            "name": "foreign",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "CTG",
+              "HPG",
+              "MBB",
+              "VIB",
+              "VJC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 2,
+            "jaccard": 0.2222222222222222,
+            "removed": [
+              "FPT",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "added": [
+              "CTG",
+              "VIB",
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.7376729425484647
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "ablation",
+            "name": "foreign",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MCH",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.7142857142857143,
+            "removed": [
+              "MBB"
+            ],
+            "added": [
+              "MCH"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9565916234533677
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "balanced",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VNM"
+            ],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9584053612175866
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "momentum-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VNM"
+            ],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9938367752048334,
+            "weights": {
+              "momentum": 0.4444444444444445,
+              "liquidity": 0.2777777777777778,
+              "foreign": 0.2777777777777778
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "momentum+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "MBB"
+            ],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9938359021046324,
+            "weights": {
+              "momentum": 0.5454545454545454,
+              "liquidity": 0.22727272727272727,
+              "foreign": 0.22727272727272727
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "liquidity-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.5714285714285714,
+            "removed": [
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9787973201595603,
+            "weights": {
+              "momentum": 0.5555555555555556,
+              "liquidity": 0.16666666666666666,
+              "foreign": 0.2777777777777778
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "liquidity+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VNM"
+            ],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.9866868703472444,
+            "weights": {
+              "momentum": 0.45454545454545453,
+              "liquidity": 0.3181818181818181,
+              "foreign": 0.22727272727272727
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "foreign-0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "MBB"
+            ],
+            "added": [],
+            "common_size": 29,
+            "rank_correlation": 0.982493276748768,
+            "weights": {
+              "momentum": 0.5555555555555556,
+              "liquidity": 0.2777777777777778,
+              "foreign": 0.16666666666666666
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "weights",
+            "name": "foreign+0.1",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.5714285714285714,
+            "removed": [
+              "STB",
+              "VIC"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 29,
+            "rank_correlation": 0.9902605093294143,
+            "weights": {
+              "momentum": 0.45454545454545453,
+              "liquidity": 0.22727272727272727,
+              "foreign": 0.3181818181818181
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "ACB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9993145426391592,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9993145426391592
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "BID",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9973944423420936,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9973944423420936
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "BSR",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9994514536478335,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9994514536478335
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "CTG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.7142857142857143,
+            "removed": [
+              "MBB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9969829950630827,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VJC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 5,
+              "jaccard": 0.7142857142857143,
+              "removed": [
+                "MBB"
+              ],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9969829950630827
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "FPT",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "FPT"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9991781946290286,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9991781946290286
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "GAS",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9968482537527628,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9968482537527628
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "HDB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9984914975315413,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9984914975315413
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "HPG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "MBB",
+              "STB",
+              "VIC",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.7142857142857143,
+            "removed": [
+              "HPG"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9983550470770873,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC",
+                "VNM"
+              ],
+              "base_size": 5,
+              "other_size": 6,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9983550470770873
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "LPB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989038935391652,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989038935391652
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MBB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.7142857142857143,
+            "removed": [
+              "MBB"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9990411333849185,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VJC",
+                "VNM"
+              ],
+              "base_size": 5,
+              "other_size": 6,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9990411333849185
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MCH",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.999725914754342,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.999725914754342
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MSN",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989038935391652,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989038935391652
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "MWG",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VJC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 7,
+            "overlap": 6,
+            "jaccard": 0.8571428571428571,
+            "removed": [],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9983541446255424,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 7,
+              "overlap": 6,
+              "jaccard": 0.8571428571428571,
+              "removed": [],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9983541446255424
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SAB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986288315459875,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986288315459875
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SHB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986286341195832,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986286341195832
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SSB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9995886560442464,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9995886560442464
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "SSI",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986292074634876,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986292074634876
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "STB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 4,
+            "jaccard": 0.5714285714285714,
+            "removed": [
+              "STB",
+              "VNM"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9978081530086161,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "VIC",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 4,
+              "jaccard": 0.6666666666666666,
+              "removed": [
+                "VNM"
+              ],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9978081530086161
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "TCB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9979449796329146,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9979449796329146
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "TCX",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9990400438837085,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9990400438837085
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VCB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9986288315459872,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9986288315459872
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VHM",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9997258396110231,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9997258396110231
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VIB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "MBB"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9990409831651896,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "MBB"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9990409831651896
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VIC",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9995891817697221,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 5,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9995891817697221
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VJC",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VNM"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989041468521145,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VNM"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989041468521145
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VNM",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VJC"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 5,
+            "jaccard": 0.7142857142857143,
+            "removed": [
+              "VNM"
+            ],
+            "added": [
+              "VJC"
+            ],
+            "common_size": 28,
+            "rank_correlation": 0.9990411333849185,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VJC"
+              ],
+              "base_size": 5,
+              "other_size": 6,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [],
+              "added": [
+                "VJC"
+              ],
+              "common_size": 28,
+              "rank_correlation": 0.9990411333849185
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VPB",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 5,
+            "overlap": 5,
+            "jaccard": 0.8333333333333334,
+            "removed": [
+              "VIC"
+            ],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9989035463023916,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 5,
+              "overlap": 5,
+              "jaccard": 0.8333333333333334,
+              "removed": [
+                "VIC"
+              ],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9989035463023916
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VPL",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.9995887688158893,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.9995887688158893
+            }
+          },
+          {
+            "date": "2026-12-07",
+            "kind": "missing",
+            "name": "VRE",
+            "cohort_size": 29,
+            "base_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "other_top": [
+              "FPT",
+              "HPG",
+              "MBB",
+              "STB",
+              "VIC",
+              "VNM"
+            ],
+            "base_size": 6,
+            "other_size": 6,
+            "overlap": 6,
+            "jaccard": 1.0,
+            "removed": [],
+            "added": [],
+            "common_size": 28,
+            "rank_correlation": 0.999588656044247,
+            "unranked": false,
+            "common_top_comparison": {
+              "base_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "other_top": [
+                "FPT",
+                "HPG",
+                "MBB",
+                "STB",
+                "VIC",
+                "VNM"
+              ],
+              "base_size": 6,
+              "other_size": 6,
+              "overlap": 6,
+              "jaccard": 1.0,
+              "removed": [],
+              "added": [],
+              "common_size": 28,
+              "rank_correlation": 0.999588656044247
             }
           }
         ],

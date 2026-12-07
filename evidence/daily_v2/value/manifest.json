@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:08:46.991536+00:00",
+  "generated_at": "2026-12-07T21:58:44.041739+00:00",
   "ranking_method": "daily-v2",
   "validation_method": "next-session-descriptive-v3",
   "foreign": "value",
@@ -24,10 +24,10 @@
   },
   "scope": "Retrospective reconstruction of collected members, not point-in-time historical VN30 membership.",
   "date_from": "2026-10-19",
-  "date_to": "2026-12-04",
+  "date_to": "2026-12-07",
   "input_file": "input_daily.json",
-  "input_sha256": "ce9b80dd77ff8e2115e1f7810c87db5a58baa7f04d9c09580dced0ecf0f98b82",
-  "rows": 1020,
+  "input_sha256": "9a023b5fb4c479c90a538170c3ebd65dff1c9a6f75244f5abf909375f165bf07",
+  "rows": 1050,
   "sources": [
     "ssi"
   ],
@@ -1119,6 +1119,38 @@
       "VPB",
       "VPL",
       "VRE"
+    ],
+    "2026-12-07": [
+      "ACB",
+      "BID",
+      "BSR",
+      "CTG",
+      "FPT",
+      "GAS",
+      "GVR",
+      "HDB",
+      "HPG",
+      "LPB",
+      "MBB",
+      "MCH",
+      "MSN",
+      "MWG",
+      "SAB",
+      "SHB",
+      "SSB",
+      "SSI",
+      "STB",
+      "TCB",
+      "TCX",
+      "VCB",
+      "VHM",
+      "VIB",
+      "VIC",
+      "VJC",
+      "VNM",
+      "VPB",
+      "VPL",
+      "VRE"
     ]
   },
   "fetched_at_values": [
@@ -1140,7 +1172,8 @@
     "2026-12-01T05:43:18.514117+07:00",
     "2026-12-02T14:03:49.176211+07:00",
     "2026-12-03T18:45:01.815071+07:00",
-    "2026-12-05T01:08:39.650493+07:00"
+    "2026-12-05T01:08:39.650493+07:00",
+    "2026-12-08T04:58:37.646229+07:00"
   ],
   "libraries": {
     "numpy": "2.5.4",
