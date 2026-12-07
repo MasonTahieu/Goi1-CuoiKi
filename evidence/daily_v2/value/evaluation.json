@@ -30,6 +30,10 @@
     "compared": 1020,
     "flagged": [
       {
+        "symbol": "BID",
+        "tradingDate": "2026-11-16"
+      },
+      {
         "symbol": "FPT",
         "tradingDate": "2026-11-06"
       },
@@ -724,7 +728,7 @@
           "spread_reason": null,
           "spread_close_reason": null,
           "ic": 0.01749630412907322,
-          "top_minus_bottom_pp": 0.7049682973264041,
+          "top_minus_bottom_pp": 0.7049682973264019,
           "ic_close": -0.0347847668832314,
           "top_minus_bottom_close_pp": 0.5713333333333334
         },
@@ -995,8 +999,8 @@
       },
       "top_minus_bottom_pp": {
         "pairs": 33,
-        "mean": -0.04404047640006619,
-        "sd": 0.7805755276361748,
+        "mean": -0.044040476400066246,
+        "sd": 0.7805755276361747,
         "positive_share": 0.36363636363636365
       },
       "ic_close": {
@@ -74156,7 +74160,7 @@
           "spread_reason": null,
           "spread_close_reason": null,
           "ic": -0.10757856557675896,
-          "top_minus_bottom_pp": 0.4305211041993595,
+          "top_minus_bottom_pp": 0.4305211041993573,
           "ic_close": -0.1646928652496048,
           "top_minus_bottom_close_pp": 0.38
         },
@@ -74428,8 +74432,8 @@
       },
       "top_minus_bottom_pp": {
         "pairs": 33,
-        "mean": 0.05875023214335123,
-        "sd": 0.7906629918002188,
+        "mean": 0.05875023214335117,
+        "sd": 0.7906629918002187,
         "positive_share": 0.5454545454545454
       },
       "ic_close": {
