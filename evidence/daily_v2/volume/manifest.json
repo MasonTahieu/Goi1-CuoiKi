@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:35:33.261672+00:00",
+  "generated_at": "2026-12-08T20:56:03.943020+00:00",
   "ranking_method": "daily-v2",
   "validation_method": "next-session-descriptive-v3",
   "foreign": "volume",
@@ -26,7 +26,7 @@
   "date_from": "2026-10-19",
   "date_to": "2026-12-08",
   "input_file": "input_daily.json",
-  "input_sha256": "6beb45b1cbc52deefd687a26cc97732567e50f6e7fa57d89b1a82089cdf326f6",
+  "input_sha256": "3cb6812ceced9601ab30f7605351f9ae4a23194b69d9fb7b6d1389de0faeb10f",
   "rows": 1080,
   "sources": [
     "ssi"
@@ -1206,7 +1206,7 @@
     "2026-12-03T18:45:01.815071+07:00",
     "2026-12-05T01:08:39.650493+07:00",
     "2026-12-08T06:00:46.942405+07:00",
-    "2026-12-09T03:35:18.470911+07:00"
+    "2026-12-09T03:55:36.784049+07:00"
   ],
   "libraries": {
     "numpy": "2.5.4",
