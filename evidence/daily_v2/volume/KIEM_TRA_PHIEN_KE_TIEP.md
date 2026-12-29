@@ -1,6 +1,6 @@
 # Kiểm chứng phương pháp daily-v2
 
-Rổ VN30; 50 phiên từ 2026-10-19 đến 2026-12-28; 48 cặp liền phiên được xét, 1 khoảng trống bị bỏ.
+Rổ VN30; 51 phiên từ 2026-10-19 đến 2026-12-29; 49 cặp liền phiên được xét, 1 khoảng trống bị bỏ.
 
 Khối ngoại theo **volume**, cân bằng (mua − bán)/(mua + bán).
 Dữ liệu được phân tích hồi cứu theo danh sách thành viên lúc thu thập; chưa phải kiểm thử đầu tư theo thông tin sẵn có trong quá khứ.
@@ -20,8 +20,8 @@ Chỉ là phép mô tả bổ sung; chưa mô phỏng khớp lệnh, chu kỳ th
 
 | Cấu hình | Cặp có IC | IC trung bình | Độ lệch chuẩn IC | Cặp có chênh lệch | Top–Bottom (điểm %) |
 |---|---:|---:|---:|---:|---:|
-| balanced | 48 | +0,014 | 0,218 | 48 | +0,128 |
-| momentum | 48 | +0,023 | 0,222 | 48 | +0,129 |
+| balanced | 49 | +0,017 | 0,216 | 49 | +0,118 |
+| momentum | 49 | +0,023 | 0,220 | 49 | +0,113 |
 
 ## Độ nhạy danh sách theo dõi
 
@@ -30,40 +30,40 @@ Che một đầu vào bắt buộc cho từng mã rồi chấm lại nhóm còn 
 
 | Cấu hình | Loại | Biến thể | Số tình huống | Jaccard TB | Jaccard nhỏ nhất | Số tình huống đổi Top | Mã ra TB | Mã vào TB |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| balanced | ablation | foreign | 50 | 0,567 | 0,000 | 47 | 1,480 | 1,740 |
-| balanced | ablation | liquidity | 50 | 0,539 | 0,111 | 48 | 1,620 | 1,620 |
-| balanced | ablation | momentum | 50 | 0,526 | 0,222 | 49 | 1,640 | 1,780 |
-| balanced | missing | one_missing_member | 1470 | 0,926 | 0,444 | 404 | 0,218 | 0,243 |
-| balanced | single_factor | foreign | 50 | 0,394 | 0,111 | 49 | 2,400 | 2,240 |
-| balanced | single_factor | liquidity | 50 | 0,293 | 0,000 | 50 | 2,980 | 2,820 |
-| balanced | single_factor | momentum | 50 | 0,417 | 0,111 | 50 | 2,240 | 2,140 |
-| balanced | weights | foreign+0.1 | 50 | 0,898 | 0,667 | 19 | 0,380 | 0,240 |
-| balanced | weights | foreign-0.1 | 50 | 0,886 | 0,429 | 20 | 0,420 | 0,280 |
-| balanced | weights | liquidity+0.1 | 50 | 0,864 | 0,429 | 22 | 0,500 | 0,340 |
-| balanced | weights | liquidity-0.1 | 50 | 0,829 | 0,667 | 29 | 0,580 | 0,460 |
-| balanced | weights | momentum | 50 | 0,781 | 0,375 | 34 | 0,660 | 0,760 |
-| balanced | weights | momentum+0.1 | 50 | 0,911 | 0,667 | 17 | 0,340 | 0,200 |
-| balanced | weights | momentum-0.1 | 50 | 0,835 | 0,333 | 26 | 0,600 | 0,440 |
-| momentum | ablation | foreign | 50 | 0,635 | 0,250 | 46 | 1,300 | 1,220 |
-| momentum | ablation | liquidity | 50 | 0,632 | 0,222 | 45 | 1,320 | 1,220 |
-| momentum | ablation | momentum | 50 | 0,414 | 0,000 | 50 | 2,280 | 2,320 |
-| momentum | missing | one_missing_member | 1470 | 0,923 | 0,571 | 441 | 0,269 | 0,210 |
-| momentum | single_factor | foreign | 50 | 0,372 | 0,100 | 50 | 2,560 | 2,300 |
-| momentum | single_factor | liquidity | 50 | 0,261 | 0,000 | 50 | 3,240 | 2,980 |
-| momentum | single_factor | momentum | 50 | 0,516 | 0,250 | 49 | 1,840 | 1,640 |
-| momentum | weights | balanced | 50 | 0,781 | 0,375 | 34 | 0,760 | 0,660 |
-| momentum | weights | foreign+0.1 | 50 | 0,875 | 0,571 | 22 | 0,520 | 0,260 |
-| momentum | weights | foreign-0.1 | 50 | 0,836 | 0,429 | 28 | 0,640 | 0,400 |
-| momentum | weights | liquidity+0.1 | 50 | 0,864 | 0,429 | 23 | 0,560 | 0,300 |
-| momentum | weights | liquidity-0.1 | 50 | 0,815 | 0,429 | 29 | 0,700 | 0,480 |
-| momentum | weights | momentum+0.1 | 50 | 0,897 | 0,571 | 20 | 0,440 | 0,200 |
-| momentum | weights | momentum-0.1 | 50 | 0,909 | 0,625 | 20 | 0,380 | 0,180 |
+| balanced | ablation | foreign | 51 | 0,567 | 0,000 | 48 | 1,471 | 1,745 |
+| balanced | ablation | liquidity | 51 | 0,537 | 0,111 | 49 | 1,627 | 1,627 |
+| balanced | ablation | momentum | 51 | 0,532 | 0,222 | 50 | 1,608 | 1,765 |
+| balanced | missing | one_missing_member | 1499 | 0,925 | 0,444 | 415 | 0,217 | 0,246 |
+| balanced | single_factor | foreign | 51 | 0,391 | 0,111 | 50 | 2,412 | 2,255 |
+| balanced | single_factor | liquidity | 51 | 0,296 | 0,000 | 51 | 2,961 | 2,804 |
+| balanced | single_factor | momentum | 51 | 0,417 | 0,111 | 51 | 2,235 | 2,137 |
+| balanced | weights | foreign+0.1 | 51 | 0,900 | 0,667 | 19 | 0,373 | 0,235 |
+| balanced | weights | foreign-0.1 | 51 | 0,882 | 0,429 | 21 | 0,431 | 0,294 |
+| balanced | weights | liquidity+0.1 | 51 | 0,867 | 0,429 | 22 | 0,490 | 0,333 |
+| balanced | weights | liquidity-0.1 | 51 | 0,825 | 0,667 | 30 | 0,588 | 0,471 |
+| balanced | weights | momentum | 51 | 0,779 | 0,375 | 35 | 0,667 | 0,765 |
+| balanced | weights | momentum+0.1 | 51 | 0,906 | 0,667 | 18 | 0,353 | 0,216 |
+| balanced | weights | momentum-0.1 | 51 | 0,838 | 0,333 | 26 | 0,588 | 0,431 |
+| momentum | ablation | foreign | 51 | 0,635 | 0,250 | 47 | 1,294 | 1,216 |
+| momentum | ablation | liquidity | 51 | 0,639 | 0,222 | 45 | 1,294 | 1,196 |
+| momentum | ablation | momentum | 51 | 0,417 | 0,000 | 51 | 2,255 | 2,314 |
+| momentum | missing | one_missing_member | 1499 | 0,923 | 0,571 | 446 | 0,267 | 0,209 |
+| momentum | single_factor | foreign | 51 | 0,370 | 0,100 | 51 | 2,569 | 2,314 |
+| momentum | single_factor | liquidity | 51 | 0,264 | 0,000 | 51 | 3,216 | 2,961 |
+| momentum | single_factor | momentum | 51 | 0,519 | 0,250 | 50 | 1,824 | 1,627 |
+| momentum | weights | balanced | 51 | 0,779 | 0,375 | 35 | 0,765 | 0,667 |
+| momentum | weights | foreign+0.1 | 51 | 0,878 | 0,571 | 22 | 0,510 | 0,255 |
+| momentum | weights | foreign-0.1 | 51 | 0,839 | 0,429 | 28 | 0,627 | 0,392 |
+| momentum | weights | liquidity+0.1 | 51 | 0,867 | 0,429 | 23 | 0,549 | 0,294 |
+| momentum | weights | liquidity-0.1 | 51 | 0,819 | 0,429 | 29 | 0,686 | 0,471 |
+| momentum | weights | momentum+0.1 | 51 | 0,899 | 0,571 | 20 | 0,431 | 0,196 |
+| momentum | weights | momentum-0.1 | 51 | 0,911 | 0,625 | 20 | 0,373 | 0,176 |
 
 ## Diễn giải
 
-- balanced: Mô tả 48 cặp phiên: IC trung bình +0,014. Kết quả chưa xác lập khả năng dự báo hay hiệu quả đầu tư. Điểm giúp ưu tiên danh sách theo dõi; độ ổn định của danh sách không chứng minh lợi nhuận.
-- momentum: Mô tả 48 cặp phiên: IC trung bình +0,023. Kết quả chưa xác lập khả năng dự báo hay hiệu quả đầu tư. Điểm giúp ưu tiên danh sách theo dõi; độ ổn định của danh sách không chứng minh lợi nhuận.
-- **Điều chỉnh quyền:** `refPrice` trống ở mọi dòng. Có 6/1470 dòng `priceChangePercent` lệch quá 0,3 điểm % so với đóng cửa/đóng cửa (BID 2026-11-16, FPT 2026-11-06, GVR 2026-10-21, SAB 2026-12-08, VNM 2026-10-22, VNM 2026-11-27). Cần đối chiếu với lịch giao dịch không hưởng quyền.
+- balanced: Mô tả 49 cặp phiên: IC trung bình +0,017. Kết quả chưa xác lập khả năng dự báo hay hiệu quả đầu tư. Điểm giúp ưu tiên danh sách theo dõi; độ ổn định của danh sách không chứng minh lợi nhuận.
+- momentum: Mô tả 49 cặp phiên: IC trung bình +0,023. Kết quả chưa xác lập khả năng dự báo hay hiệu quả đầu tư. Điểm giúp ưu tiên danh sách theo dõi; độ ổn định của danh sách không chứng minh lợi nhuận.
+- **Điều chỉnh quyền:** `refPrice` trống ở mọi dòng. Có 7/1500 dòng `priceChangePercent` lệch quá 0,3 điểm % so với đóng cửa/đóng cửa (BID 2026-11-16, FPT 2026-11-06, GVR 2026-10-21, SAB 2026-12-08, SHB 2026-12-09, VNM 2026-10-22, VNM 2026-11-27). Cần đối chiếu với lịch giao dịch không hưởng quyền.
 
 Thay đổi công thức là phiên bản phương pháp mới; các kết quả daily-v1 không được dùng để chứng minh daily-v2.
 Dữ liệu, cấu hình, danh sách Top/Bottom, các ca thiếu và toàn bộ phép so sánh nằm trong evaluation.json.
